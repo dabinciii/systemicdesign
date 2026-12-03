@@ -151,8 +151,8 @@ button { font: inherit; cursor: pointer; border: 0; }
 .sys__loop-label { fill: var(--orange) !important; font-size: 15px !important; }
 .sys__node > circle { fill: var(--white); stroke: none; }
 .sys__node text { text-anchor: middle; font-size: 16.5px !important; }
-.lens.is-systemic .sys { opacity: 1; }
-.lens.is-systemic .svc__frame { opacity: 0; }
+.is-systemic .sys { opacity: 1; }
+.is-systemic .svc__frame { opacity: 0; }
 
 .lens__compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
 .compare-card { background: var(--white); padding: 24px; opacity: .45; transition: opacity .4s; }
@@ -479,11 +479,11 @@ body.scope-dark .lens__svg { color: var(--paper); }
 body.scope-dark .lens-ic-t { fill: #B8700A !important; }
 
 .svc__line, .svc__dots circle { transition: stroke .5s ease, fill .5s ease; }
-.lens.is-systemic .svc__line { stroke: var(--olive); }
-.lens.is-systemic .svc__dots circle { fill: var(--olive); }
+.is-systemic .svc__line { stroke: var(--olive); }
+.is-systemic .svc__dots circle { fill: var(--olive); }
 
-.lens.is-systemic .svc__line { stroke: var(--olive); }
-.lens.is-systemic .svc__dots circle { fill: var(--olive); }
+.is-systemic .svc__line { stroke: var(--olive); }
+.is-systemic .svc__dots circle { fill: var(--olive); }
 .svc__line, .svc__dots circle { transition: stroke .5s, fill .5s; }
 
 /* canvas poster preview */
@@ -527,6 +527,88 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
 .hero__nav.is-fixed a { font-size: 12px; padding: 7px 14px; }
 #essence { padding-top: 56px; }
 
+/* lens: two views side by side */
+.lens2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.lens2__col { display: flex; flex-direction: column; gap: 16px; }
+.lens2__label { align-self: center; font-size: 15px; padding: 8px 18px; color: var(--ink); }
+.lens2__label--svc { background: var(--mustard); }
+.lens2__label--sys { background: var(--olive); }
+.lens2 .lens__svg { max-width: none; width: 100%; }
+.lens2 .compare-card { opacity: 1; }
+#lens .note { margin-top: 32px; }
+@media (max-width: 960px) { .lens2 { grid-template-columns: 1fr; gap: 48px; } }
+
+/* journey: tools of a step in one row */
+.step-detail { grid-template-columns: 1fr; gap: 28px; }
+.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lens2 .lens__svg text:not(.lens-ic-t) { font-size: 25px !important; }
+.lens2 .lens__svg .sys__boundary-label, .lens2 .lens__svg .sys__loop-label { font-size: 22px !important; }
+.lens2 .lens__svg .svc text:not(.svc__label) { font-size: 18px !important; }
+
+/* service blueprint (left view) */
+.lens2 .lens__svg .bp-lane { font-size: 18px !important; font-weight: 700; }
+.lens2 .lens__svg .bp-step { font-size: 20px !important; }
+.lens2 .lens__svg .bp-small { font-size: 18px !important; }
+.lens2 .lens__svg .bp-tiny { font-size: 15px !important; opacity: .7; }
+.bp-vis { stroke: currentColor; stroke-width: 2; stroke-dasharray: 8 8; opacity: .5; }
+.bp-chip { fill: #F6E1BC; }
+body.scope-dark .bp-chip { fill: rgba(245,166,35,.22); }
+.svc__board { fill: #FBEFD8; }
+body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
+.lens__svg--bp .svc__line { stroke: var(--mustard); }
+.lens__svg--bp .svc__dots circle { fill: var(--mustard); }
+.lens2__label { background: none !important; padding: 0; font-size: 18px; font-weight: 600; color: inherit; }
+.lens2 .lens__svg text.svc__label:not(.lens-ic-t) { font-size: 16px !important; }
+.lens2__label { background: none !important; padding: 0; font-size: 18px; font-weight: 600; color: inherit; }
+.lens2 .lens__svg text.svc__label:not(.lens-ic-t) { font-size: 16px !important; }
+.hero__nav a { border-radius: 999px; }
+
+/* lens: more space under the intro text */
+#lens .section__head { margin-bottom: 56px; }
+
+/* ---------- history: two streams meet ---------- */
+#history { height: 280vh; padding: 0 32px; }
+.history__stick { position: sticky; top: 56px; min-height: calc(100vh - 56px); display: flex; flex-direction: column; justify-content: center; padding: 24px 0 40px; }
+#history .section__head { margin-bottom: 24px; }
+.history__svg { width: 100%; max-width: 1100px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.hs { fill: none; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hl-lane { font-family: var(--font); font-size: 17px; font-weight: 700; fill: var(--ink); }
+.hl-lane--sd { opacity: 0; transition: opacity .6s ease; }
+.history__svg.is-merged .hl-lane--sd { opacity: 1; }
+.hm { cursor: pointer; outline: none; opacity: 0; transition: opacity .45s ease; }
+.hm.is-on { opacity: 1; }
+.hm__hit { fill: transparent; }
+.hm__dot { stroke-width: 4; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: transform .45s cubic-bezier(.3,1.6,.5,1), fill .25s; }
+.hm.is-on .hm__dot { transform: scale(1); }
+.hm__ring { fill: none; stroke-width: 2; opacity: 0; transition: opacity .25s; }
+.hm.is-active .hm__ring { opacity: .7; }
+.hm--sys.is-active .hm__dot { fill: #5FA8EA; }
+.hm--des.is-active .hm__dot { fill: #FF6528; }
+.hm--sd.is-active .hm__dot { fill: #C3CC55; }
+.hm:hover .hm__ring, .hm:focus-visible .hm__ring { opacity: .45; }
+.hm__yr { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--ink); }
+.hm__ti { font-family: var(--font); font-size: 14px; fill: var(--ink-2); }
+.history__panel { width: min(640px, 100%); box-sizing: border-box; margin: 28px auto 0; padding: 22px 28px; background: var(--white); border-left: 6px solid var(--olive); min-height: 168px; animation: hp-in .4s ease; }
+.history__panel--sys { border-left-color: var(--blue); }
+.history__panel--des { border-left-color: var(--orange); }
+@keyframes hp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.history__year { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--ink-3); }
+.history__panel h3 { font-size: 22px; font-weight: 700; margin: 2px 0 8px; letter-spacing: -.01em; }
+.history__desc { font-size: 15px; line-height: 1.6; color: var(--ink); }
+.history__src { margin-top: 10px; font-size: 11px; color: var(--ink-3); }
+.history__src a { color: var(--ink); }
+@media (max-width: 960px) {
+  #history { height: 240vh; padding: 0 16px; }
+  .hm__ti { display: none; }
+  .history__panel { padding: 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #history { height: auto; }
+  .history__stick { position: static; min-height: 0; }
+  .hs { stroke-dashoffset: 0 !important; }
+}
+
 </style>
 </head>
 <body>
@@ -550,6 +632,19 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
   </section>
 
   <!-- ESSENCE -->
+
+  <!-- HISTORY -->
+  <section class="section" id="history">
+    <div class="history__stick">
+      <div class="section__head">
+        <h2>시스테믹 디자인은 어떻게 생겨났을까</h2>
+        <p class="section__desc">따로 흐르던 두 흐름, 시스템 사고와 디자인이 사회 문제의 복잡함 앞에서 만났습니다.<br>스크롤을 내리면 두 흐름이 이어지고, 점을 누르면 그 시점의 이야기를 볼 수 있습니다.</p>
+      </div>
+      <svg class="history__svg" viewBox="0 30 1200 340" role="img" aria-label="시스템 사고와 디자인, 두 흐름이 2012년에 만나 시스테믹 디자인이 되기까지의 연표"><path class="hs hs--sys" pathLength="1" d="M150 100 H630 C710 100 740 210 800 210" stroke="#5FA8EA"/><path class="hs hs--des" pathLength="1" d="M150 320 H630 C710 320 740 210 800 210" stroke="#FF6528"/><path class="hs hs--sd" pathLength="1" d="M800 210 H1170" stroke="#C3CC55"/><text x="140" y="106" text-anchor="end" class="hl-lane">시스템 사고</text><text x="140" y="326" text-anchor="end" class="hl-lane">디자인</text><text x="1170" y="304" text-anchor="end" class="hl-lane hl-lane--sd">시스테믹 디자인</text><g class="hm hm--sys" data-i="0" tabindex="0" role="button" aria-label="1930년대 일반 시스템 이론"><circle class="hm__hit" cx="220" cy="100" r="26"/><circle class="hm__ring" cx="220" cy="100" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="220" cy="100" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="220" y="72" text-anchor="middle">1930년대</text><text class="hm__ti" x="220" y="140" text-anchor="middle">일반 시스템 이론</text></g><g class="hm hm--sys" data-i="1" tabindex="0" role="button" aria-label="1948 사이버네틱스"><circle class="hm__hit" cx="340" cy="100" r="26"/><circle class="hm__ring" cx="340" cy="100" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="340" cy="100" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="340" y="72" text-anchor="middle">1948</text><text class="hm__ti" x="340" y="140" text-anchor="middle">사이버네틱스</text></g><g class="hm hm--des" data-i="2" tabindex="0" role="button" aria-label="1960~70년대 디자인 방법론 운동"><circle class="hm__hit" cx="420" cy="320" r="26"/><circle class="hm__ring" cx="420" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="420" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="420" y="364" text-anchor="middle">1960~70년대</text><text class="hm__ti" x="420" y="296" text-anchor="middle">디자인 방법론 운동</text></g><g class="hm hm--des" data-i="3" tabindex="0" role="button" aria-label="1973 사악한 문제"><circle class="hm__hit" cx="520" cy="320" r="26"/><circle class="hm__ring" cx="520" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="520" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="520" y="364" text-anchor="middle">1973</text><text class="hm__ti" x="520" y="296" text-anchor="middle">사악한 문제</text></g><g class="hm hm--des" data-i="4" tabindex="0" role="button" aria-label="1992 디자인의 네 영역"><circle class="hm__hit" cx="630" cy="320" r="26"/><circle class="hm__ring" cx="630" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="630" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="630" y="364" text-anchor="middle">1992</text><text class="hm__ti" x="630" y="296" text-anchor="middle">디자인의 네 영역</text></g><g class="hm hm--sd" data-i="5" tabindex="0" role="button" aria-label="2012 두 흐름이 만나다"><circle class="hm__hit" cx="800" cy="210" r="26"/><circle class="hm__ring" cx="800" cy="210" r="22" stroke="#C3CC55"/><circle class="hm__dot" cx="800" cy="210" r="14" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="800" y="182" text-anchor="middle">2012</text><text class="hm__ti" x="800" y="252" text-anchor="middle">두 흐름이 만나다</text></g><g class="hm hm--sd" data-i="6" tabindex="0" role="button" aria-label="2018 학회와 툴킷"><circle class="hm__hit" cx="920" cy="210" r="26"/><circle class="hm__ring" cx="920" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="920" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="920" y="254" text-anchor="middle">2018</text><text class="hm__ti" x="920" y="186" text-anchor="middle">학회와 툴킷</text></g><g class="hm hm--sd" data-i="7" tabindex="0" role="button" aria-label="2021 Design Council"><circle class="hm__hit" cx="1030" cy="210" r="26"/><circle class="hm__ring" cx="1030" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1030" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1030" y="182" text-anchor="middle">2021</text><text class="hm__ti" x="1030" y="252" text-anchor="middle">더블 다이아몬드 개정</text></g><g class="hm hm--sd" data-i="8" tabindex="0" role="button" aria-label="2022 학술지 Contexts"><circle class="hm__hit" cx="1130" cy="210" r="26"/><circle class="hm__ring" cx="1130" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1130" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1130" y="254" text-anchor="middle">2022</text><text class="hm__ti" x="1130" y="186" text-anchor="middle">학술지 Contexts</text></g></svg>
+      <div class="history__panel" id="historyPanel" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="section" id="essence">
     <div class="section__head">
       <h2>시스테믹 디자인의 본질</h2>
@@ -603,17 +698,25 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
       <h2>같은 문제, 다른 시야</h2>
       <p class="section__desc">
         서비스 디자인이 한 사용자의 여정을 따라간다면, 시스테믹 디자인은 그 여정을 둘러싼 관계 전체로 시야를 넓힙니다.
-        버튼을 눌러 시야를 바꿔보세요.
       </p>
     </div>
 
-    <div class="lens">
-      <div class="lens__toggle" role="tablist">
-        <button class="pill is-active" data-lens="service" role="tab" aria-selected="true">서비스 디자인의 시야</button>
-        <button class="pill" data-lens="systemic" role="tab" aria-selected="false">시스테믹 디자인의 시야</button>
+    <div class="lens2">
+      <div class="lens2__col lens-view">
+        <p class="lens2__label lens2__label--svc">서비스 디자인의 시야</p>
+        <svg class="lens__svg lens__svg--bp" viewBox="-40 -35 980 530" id="lensSvg" role="img" aria-label="서비스 블루프린트: 사용자 행동, 접점, 후방 지원"><g class="svc"><rect x="20" y="40" width="880" height="430" rx="36" class="svc__frame svc__board"/><text x="460" y="16" text-anchor="middle" class="svc__label">한 사용자의 서비스 여정</text><text x="44" y="112" class="bp-lane">사용자 행동</text><text x="44" y="222" class="bp-lane">접점</text><text x="44" y="402" class="bp-lane">후방 지원</text><g class="sys__links"><line x1="222" y1="130" x2="222" y2="196"/><line x1="222" y1="260" x2="222" y2="374"/><line x1="375" y1="130" x2="375" y2="196"/><line x1="375" y1="260" x2="375" y2="374"/><line x1="528" y1="130" x2="528" y2="196"/><line x1="528" y1="260" x2="528" y2="374"/><line x1="681" y1="130" x2="681" y2="196"/><line x1="681" y1="260" x2="681" y2="374"/><line x1="834" y1="130" x2="834" y2="196"/><line x1="834" y1="260" x2="834" y2="374"/></g><line x1="222" y1="96" x2="834" y2="96" class="svc__line"/><g class="svc__dots"><circle cx="222" cy="96" r="10"/><circle cx="375" cy="96" r="10"/><circle cx="528" cy="96" r="10"/><circle cx="681" cy="96" r="10"/><circle cx="834" cy="96" r="10"/></g><text x="222" y="132" text-anchor="middle" class="bp-step">알게 됨</text><text x="375" y="132" text-anchor="middle" class="bp-step">찾아감</text><text x="528" y="132" text-anchor="middle" class="bp-step">이용함</text><text x="681" y="132" text-anchor="middle" class="bp-step">해결됨</text><text x="834" y="132" text-anchor="middle" class="bp-step">다시 옴</text><g class="sys__node"><circle cx="222" cy="228" r="30"/><g transform="translate(222 228)"><path d="M-14 -6 L4 -14 V14 L-14 6 Z" fill="#FF6528"/><rect x="-20" y="-6" width="8" height="12" fill="#F5A623"/><path d="M8 -6 q6 6 0 12" fill="none" stroke="#FF6528" stroke-width="3" stroke-linecap="round"/></g><text x="222" y="285" text-anchor="middle" class="bp-small">광고·안내</text></g><g class="sys__node"><circle cx="375" cy="228" r="30"/><g transform="translate(375 228)"><rect x="-11" y="-17" width="22" height="34" rx="4" fill="#5FA8EA"/><rect x="-7" y="-11" width="14" height="18" fill="#fff"/><rect x="-5" y="-8" width="10" height="3" fill="#F5A623"/><rect x="-5" y="-2" width="7" height="3" fill="#C3CC55"/><circle cx="0" cy="12" r="2" fill="#fff"/></g><text x="375" y="285" text-anchor="middle" class="bp-small">웹·앱</text></g><g class="sys__node"><circle cx="528" cy="228" r="30"/><g transform="translate(528 228)"><circle cx="0" cy="-10" r="6" fill="#D89A78"/><rect x="-8" y="-4" width="16" height="10" rx="4" fill="#2E8B6E"/><rect x="-18" y="4" width="36" height="12" fill="#F5A623"/></g><text x="528" y="285" text-anchor="middle" class="bp-small">창구</text></g><g class="sys__node"><circle cx="681" cy="228" r="30"/><g transform="translate(681 228)"><circle cx="0" cy="-4" r="9" fill="#C98B6B"/><path d="M-12 -4 a12 12 0 0 1 24 0" fill="none" stroke="#141414" stroke-width="3"/><rect x="-14" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="9" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="-10" y="7" width="20" height="10" rx="5" fill="#F2B5C8"/></g><text x="681" y="285" text-anchor="middle" class="bp-small">상담원</text></g><g class="sys__node"><circle cx="834" cy="228" r="30"/><g transform="translate(834 228)"><path d="M-16 -12 H14 a4 4 0 0 1 4 4 V6 a4 4 0 0 1 -4 4 H-4 L-12 16 V10 H-16 a4 4 0 0 1 -4 -4 V-8 a4 4 0 0 1 4 -4 Z" fill="#C3CC55"/><circle cx="-8" cy="-1" r="2.2" fill="#fff"/><circle cx="0" cy="-1" r="2.2" fill="#fff"/><circle cx="8" cy="-1" r="2.2" fill="#fff"/></g><text x="834" y="285" text-anchor="middle" class="bp-small">알림 문자</text></g><line x1="40" y1="320" x2="880" y2="320" class="bp-vis"/><text x="880" y="346" text-anchor="end" class="bp-tiny">가시선 — 여기 아래는 사용자에게 보이지 않음</text><g><rect x="158" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="222" y="403" text-anchor="middle" class="bp-small">홍보 기획</text></g><g><rect x="311" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="375" y="403" text-anchor="middle" class="bp-small">예약 시스템</text></g><g><rect x="464" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="528" y="403" text-anchor="middle" class="bp-small">직원 교육</text></g><g><rect x="617" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="681" y="403" text-anchor="middle" class="bp-small">상담 매뉴얼</text></g><g><rect x="770" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="834" y="403" text-anchor="middle" class="bp-small">고객 데이터</text></g></g></svg>
+        <div class="compare-card is-on" data-for="service">
+          <p class="compare-card__kicker">서비스 디자인</p>
+          <ul>
+            <li><span>보는 단위</span>사용자의 여정과 접점</li>
+            <li><span>대표 도구</span>여정 지도, 서비스 블루프린트</li>
+            <li><span>질문</span>이 경험을 어떻게 더 낫게 만들까?</li>
+          </ul>
+        </div>
       </div>
-
-      <svg class="lens__svg" viewBox="-40 -35 980 530" id="lensSvg" role="img" aria-label="사용자 여정과 그를 둘러싼 시스템">
+      <div class="lens2__col lens-view is-systemic">
+        <p class="lens2__label lens2__label--sys">시스테믹 디자인의 시야</p>
+        <svg class="lens__svg" viewBox="-40 -35 980 530" id="lensSvg2" role="img" aria-label="사용자 여정과 그를 둘러싼 시스템">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -665,17 +768,7 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
           <text x="450" y="170" text-anchor="middle" class="svc__label">한 사용자의 서비스 여정</text>
         </g>
       </svg>
-
-      <div class="lens__compare">
-        <div class="compare-card" data-for="service">
-          <p class="compare-card__kicker">서비스 디자인</p>
-          <ul>
-            <li><span>보는 단위</span>사용자의 여정과 접점</li>
-            <li><span>대표 도구</span>여정 지도, 서비스 블루프린트</li>
-            <li><span>질문</span>이 경험을 어떻게 더 낫게 만들까?</li>
-          </ul>
-        </div>
-        <div class="compare-card" data-for="systemic">
+        <div class="compare-card is-on" data-for="systemic">
           <p class="compare-card__kicker">시스테믹 디자인</p>
           <ul>
             <li><span>보는 단위</span>행위자들의 관계와 피드백 루프</li>
@@ -684,8 +777,8 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
           </ul>
         </div>
       </div>
-      <p class="note">※ Peter Jones는 시스테믹 디자인이 서비스 디자인과 구별되는 점으로, 디자인 상황을 정하기 위해 시스템의 경계를 넓히고 협상한다는 점과 사회기술적 복잡성을 의도적으로 받아들인다는 점을 꼽습니다. 두 분야는 경쟁 관계가 아니며, 최근에는 '시스테믹 서비스 디자인'이라는 이름으로 함께 다뤄지기도 합니다.</p>
     </div>
+    <p class="note">※ Peter Jones는 시스테믹 디자인이 서비스 디자인과 구별되는 점으로, 디자인 상황을 정하기 위해 시스템의 경계를 넓히고 협상한다는 점과 사회기술적 복잡성을 의도적으로 받아들인다는 점을 꼽습니다. 두 분야는 경쟁 관계가 아니며, 최근에는 '시스테믹 서비스 디자인'이라는 이름으로 함께 다뤄지기도 합니다.</p>
   </section>
 
   <!-- 03 JOURNEY -->
@@ -739,6 +832,9 @@ body.scope-dark .hero__nav.is-fixed { background: #1B1919; }
           <li>Buchanan, R. (1992). Wicked Problems in Design Thinking. <i>Design Issues</i>, 8(2), 5–21.</li>
           <li>Jones, P. (2014). Systemic Design Principles for Complex Social Systems. In <i>Social Systems and Design</i>, Springer.</li>
           <li>Jones, P. (2021). Systemic Design: Design for Complex, Social, and Sociotechnical Systems. In <i>Handbook of Systems Sciences</i>, Springer.</li>
+          <li>Rittel, H. W. J., &amp; Webber, M. M. (1973). Dilemmas in a General Theory of Planning. <i>Policy Sciences</i>, 4, 155–169.</li>
+          <li><a href="https://qut.pressbooks.pub/systemcraft-systems-thinking/?p=110" target="_blank" rel="noopener">QUT. SystemCraft: A Brief History of Systems Thinking</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Systemic_Design_Association" target="_blank" rel="noopener">Wikipedia. Systemic Design Association</a> · <a href="https://en.wikipedia.org/wiki/Systemic_design" target="_blank" rel="noopener">Systemic design</a></li>
           <li><a href="https://systemic-design.org/" target="_blank" rel="noopener">Systemic Design Association</a></li>
           <li><a href="https://www.designcouncil.org.uk/our-resources/systemic-design-framework/" target="_blank" rel="noopener">Design Council. Systemic Design Framework</a></li>
           <li>Meadows, D. (2008). <i>Thinking in Systems: A Primer</i>. Chelsea Green.</li>
@@ -940,16 +1036,7 @@ renderOrder(4);
 /* =========================================================
    02. Lens toggle
    ========================================================= */
-const lens = document.querySelector(".lens");
-const pills = document.querySelectorAll(".pill");
-const cards = document.querySelectorAll(".compare-card");
-function setLens(mode) {
-  lens.classList.toggle("is-systemic", mode === "systemic");
-  pills.forEach(p => { const on = p.dataset.lens === mode; p.classList.toggle("is-active", on); p.setAttribute("aria-selected", on); });
-  cards.forEach(c => c.classList.toggle("is-on", c.dataset.for === mode));
-}
-pills.forEach(p => p.addEventListener("click", () => setLens(p.dataset.lens)));
-setLens("service");
+// 두 시야를 나란히 보여주므로 토글 없음
 
 /* =========================================================
    03. Journey (7 steps)
@@ -1145,6 +1232,51 @@ if (heroNav) {
   window.addEventListener("resize", () => { heroNav.classList.remove("is-fixed"); fixNav(); });
   fixNav();
 }
+
+/* =========================================================
+   History — 두 흐름이 만나는 타임라인 (스크롤로 그려짐)
+   ========================================================= */
+const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일반 시스템 이론", "desc": "생물학자 Ludwig von Bertalanffy가 일반 시스템 이론을 제시하며, 학문의 경계를 넘나드는 시스템 연구의 토대를 놓았습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null}, {"x": 340, "lane": "sys", "year": "1948", "title": "사이버네틱스", "desc": "Norbert Wiener의 사이버네틱스가 시스템의 출력이 다시 다음 행동에 영향을 주는 ‘피드백 루프’ 개념을 소개했습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null}, {"x": 420, "lane": "des", "year": "1960~70년대", "title": "디자인 방법론 운동", "desc": "디자인을 체계적인 과정으로 다루려는 디자인 방법론 운동 속에서, 디자인에 시스템 사고가 들어오기 시작했습니다.", "src": "Wikipedia, Systemic design", "link": null}, {"x": 520, "lane": "des", "year": "1973", "title": "사악한 문제", "desc": "Horst Rittel과 Melvin Webber는 사회 정책의 문제가 명확히 정의되지도, 과학적 방법으로 한 번에 풀리지도 않는 ‘사악한 문제(wicked problems)’라고 주장했습니다. Rittel은 1967년 세미나에서 이 개념을 처음 발표했습니다.", "src": "Rittel & Webber (1973), Policy Sciences 4", "link": null}, {"x": 630, "lane": "des", "year": "1992", "title": "디자인의 네 영역", "desc": "Richard Buchanan이 디자인이 일어나는 영역을 기호, 사물, 행위, 시스템·환경의 네 가지로 넓혀 정리했습니다.", "src": "Buchanan (1992), Design Issues 8(2)", "link": ["#scope", "네 영역 자세히 보기 ↓"]}, {"x": 800, "lane": "sd", "year": "2012", "title": "두 흐름이 만나다", "desc": "오슬로 건축디자인대학(AHO)에서 Birger Sevaldson이 첫 RSD(Relating Systems Thinking and Design) 심포지엄을 열었습니다. 이후 AHO와 OCAD 대학이 시스테믹 디자인 연구 네트워크를 함께 꾸렸습니다.", "src": "Wikipedia, Systemic Design Association", "link": null}, {"x": 920, "lane": "sd", "year": "2018", "title": "학회와 툴킷", "desc": "토리노에서 열린 RSD7에서 시스테믹 디자인 학회(SDA)가 공식 출범했고, 같은 행사에서 Systemic Design Toolkit도 공개됐습니다.", "src": "Wikipedia, Systemic Design Association · systemicdesigntoolkit.org", "link": ["#canvas", "툴키트 보기 ↓"]}, {"x": 1030, "lane": "sd", "year": "2021", "title": "더블 다이아몬드 개정", "desc": "영국 Design Council이 시스테믹 디자인 접근을 받아들여, 널리 쓰이는 더블 다이아몬드 모델을 개정했습니다.", "src": "Wikipedia, Systemic design · Design Council", "link": null}, {"x": 1130, "lane": "sd", "year": "2022", "title": "학술지 Contexts", "desc": "시스테믹 디자인 학회가 이 분야 최초의 전문 학술지 Contexts를 창간했습니다.", "src": "Wikipedia, Systemic Design Association", "link": null}];
+(function () {
+  const sec = document.getElementById("history");
+  if (!sec) return;
+  const svgH = sec.querySelector(".history__svg");
+  const panel = document.getElementById("historyPanel");
+  const marks = [...sec.querySelectorAll(".hm")];
+  const paths = { sys: sec.querySelector(".hs--sys"), des: sec.querySelector(".hs--des"), sd: sec.querySelector(".hs--sd") };
+  const MERGE = 0.62;                       // 진행도 0~0.62: 두 줄기, 0.62~1: 합쳐진 줄기
+  const tOf = x => x <= 800 ? (x - 150) / 650 * MERGE : MERGE + (x - 800) / 370 * (1 - MERGE);
+  const th = HISTORY.map(d => tOf(d.x) - 0.02);
+  let active = -1, revealed = -1;
+  function show(i) {
+    if (i === active || i < 0) return;
+    active = i;
+    marks.forEach((m, k) => m.classList.toggle("is-active", k === i));
+    const d = HISTORY[i];
+    panel.className = "history__panel history__panel--" + d.lane;
+    panel.innerHTML = `<p class="history__year">${d.year}</p><h3>${d.title}</h3><p class="history__desc">${d.desc}</p>` +
+      `<p class="history__src">출처: ${d.src}${d.link ? ` · <a href="${d.link[0]}">${d.link[1]}</a>` : ""}</p>`;
+  }
+  function update() {
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    let p = reduceMotion ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    p = Math.min(1, p * 1.08);
+    paths.sys.style.strokeDashoffset = paths.des.style.strokeDashoffset = 1 - Math.min(1, p / MERGE);
+    paths.sd.style.strokeDashoffset = 1 - Math.max(0, (p - MERGE) / (1 - MERGE));
+    svgH.classList.toggle("is-merged", p >= MERGE);
+    let n = -1;
+    th.forEach((t, k) => { const on = p >= t; marks[k].classList.toggle("is-on", on); if (on) n = k; });
+    if (n !== revealed) { revealed = n; show(Math.max(0, n)); }
+  }
+  marks.forEach((m, k) => {
+    const pick = () => { if (m.classList.contains("is-on") || reduceMotion) show(k); };
+    m.addEventListener("click", pick);
+    m.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+  window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
 
 </script>
 </body>
