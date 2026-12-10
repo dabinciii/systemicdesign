@@ -63,7 +63,7 @@ button { font: inherit; cursor: pointer; border: 0; }
 
 .section__head { margin-bottom: 56px; text-align: center; }
 .section__head h2 {
-  font-size: clamp(32px, 4.2vw, 52px); line-height: 1.2; font-weight: 400;
+  font-size: clamp(32px, 4.2vw, 48px); line-height: 1.2; font-weight: 400;
   letter-spacing: -.03em; margin: 0 0 24px;
 }
 .section__desc { max-width: 580px; margin: 0 auto; font-size: 14px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
@@ -609,6 +609,432 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
   .hs { stroke-dashoffset: 0 !important; }
 }
 
+/* history captions inside the graphic */
+.history__stage { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; }
+.history__stage .history__svg { max-width: none; }
+.history__cap { position: absolute; left: 20%; top: 38%; width: 34%; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; pointer-events: auto; }
+.history__cap.is-after { left: 68%; top: 4%; width: 30%; }
+.history__cap.is-in { opacity: 1; transform: none; }
+.history__cap-t { font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.history__cap-t b { margin-right: 4px; }
+.history__cap--sys .history__cap-t b { color: #2F7FCB; }
+.history__cap--des .history__cap-t b { color: var(--orange); }
+.history__cap--sd .history__cap-t b { color: #8E9A1E; }
+.history__cap-d { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); text-wrap: balance; }
+.history__cap-d a { color: var(--ink); white-space: nowrap; }
+@media (max-width: 960px) {
+  .history__cap, .history__cap.is-after { position: static; width: 100%; margin-top: 16px; }
+}
+
+/* history: small illustration beside each caption */
+.history__cap { display: flex; align-items: center; gap: 14px; text-align: left; left: 12%; top: 31%; width: 46%; }
+.history__cap.is-after { left: 63%; top: -6%; width: 37%; }
+.history__ill { flex: 0 0 150px; }
+.history__ill svg { display: block; width: 150px; height: auto; overflow: visible; }
+.history__txt { flex: 1; min-width: 0; }
+.history__cap-d { text-wrap: pretty; }
+.history__cap.is-in .il-pop { animation: il-pop .5s cubic-bezier(.3,1.6,.5,1) .25s both; }
+@keyframes il-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.il-pop { transform-box: fill-box; transform-origin: center; }
+.il-spin { animation: il-spin 6s linear infinite; }
+@keyframes il-spin { to { transform: rotate(360deg); } }
+.il-wobble { animation: il-wobble 1.6s ease-in-out infinite; }
+@keyframes il-wobble { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.il-dash { animation: il-dash 1.2s linear infinite; }
+@keyframes il-dash { to { stroke-dashoffset: -20; } }
+@media (max-width: 960px) { .history__cap, .history__cap.is-after { width: 100%; } .history__ill { flex-basis: 110px; } .history__ill svg { width: 110px; } }
+@media (prefers-reduced-motion: reduce) { .il-spin, .il-wobble, .il-dash, .history__cap.is-in .il-pop { animation: none; } }
+
+.history__cap { left: 12%; top: 22%; width: 52%; gap: 18px; }
+.history__cap.is-after { left: 66%; top: 2%; width: 34%; flex-direction: column; align-items: flex-start; gap: 6px; }
+.history__ill { flex-basis: 210px; }
+.history__ill svg { width: 210px; }
+.history__cap.is-after .history__ill { flex-basis: auto; }
+.history__cap.is-after .history__ill svg { width: 170px; }
+.history__cap-t { font-size: 15px; }
+.history__cap-d { font-size: 13px; }
+#history .section__head { margin-bottom: 8px; }
+.history__cap { width: 40%; }
+.history__cap.is-after { left: 61%; top: 0; width: 39%; flex-direction: row; align-items: center; gap: 12px; }
+.history__cap.is-after .history__ill { flex: 0 0 150px; }
+.history__cap.is-after .history__ill svg { width: 150px; }
+.history__cap { width: 46%; } .history__cap-t { white-space: nowrap; }
+#history .section__head { margin-bottom: 48px; }
+.hero__nav a { background: #E9E5D9; }
+.hero__nav a:hover, .hero__nav a:focus-visible { background: #4A4A47; color: #fff; }
+
+/* essence as a sub-part (same level as lens) */
+#essence { padding-top: 40px; }
+#essence .section__head { margin-bottom: 32px; }
+#essence .section__head h2 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 12px; }
+/* more breathing room: hero → nav → history */
+.hero__nav-slot { margin-top: 80px; }
+.hero { padding-bottom: 0; }
+#road { margin-top: 40px; }
+#history { margin-top: 0; }
+
+/* ---------- road case (Katy Freeway) ---------- */
+#road { height: 520vh; padding: 0 32px; }
+.road__stick { position: sticky; top: 56px; min-height: calc(100vh - 56px); display: flex; flex-direction: column; justify-content: flex-start; padding: 16px 0 24px; }
+#road .section__head { margin-bottom: 20px; }
+.road__cap { text-align: center; min-height: 92px; transition: opacity .35s ease, transform .35s ease; }
+.road__cap.is-swap { opacity: 0; transform: translateY(6px); }
+.road__step { font-size: 11px; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 6px; }
+.road__t { font-family: var(--font-head); font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; line-height: 1.35; }
+.road__d { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin-top: 6px; max-width: 620px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.road__d b { color: var(--orange); font-weight: 600; }
+.road__stage { position: relative; margin-top: 8px; }
+.road__svg { display: block; width: 100%; height: auto; max-height: 42vh; margin: 0 auto; }
+.rd-lab { font-family: var(--font); font-size: 13px; fill: var(--ink-3); letter-spacing: .04em; }
+.rd-tag { font-family: var(--font); font-size: 13px; font-weight: 600; fill: var(--ink); }
+.rd-house, .rd-tree { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .3s ease; }
+.rd-house.is-off, .rd-tree.is-off { transform: scale(0); opacity: 0; }
+.road__loop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.96); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.road__loop.is-on { opacity: 1; transform: none; }
+.road__loop svg { width: min(560px, 90%); height: auto; filter: drop-shadow(0 8px 24px rgba(20,20,20,.08)); }
+.rl-node text { font-family: var(--font); font-size: 15px; fill: var(--ink); font-weight: 500; }
+.rl-arrow { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 7; animation: rlflow 1.2s linear infinite; }
+@keyframes rlflow { to { stroke-dashoffset: -26; } }
+.road__meter { max-width: 560px; width: 100%; margin: 16px auto 0; display: grid; gap: 6px; opacity: 0; transition: opacity .4s ease; }
+.road__meter.is-on { opacity: 1; }
+.road__meter-l { font-size: 12px; color: var(--ink-3); text-align: left; }
+.road__bar { display: grid; grid-template-columns: 96px 1fr 48px; align-items: center; gap: 10px; font-size: 12px; transition: opacity .4s ease; }
+.road__bar-y { color: var(--ink-2); text-align: left; }
+.road__bar-v { font-weight: 600; text-align: left; }
+.road__bar-f { height: 12px; border-radius: 999px; background: var(--blue); width: 0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.road__bar--b .road__bar-f { background: var(--orange); }
+.road__bar--b .road__bar-v { color: var(--orange); }
+.road__bar--b { opacity: 0; }
+.road__meter.is-a .road__bar--a .road__bar-f { width: 62%; }
+.road__meter.is-b .road__bar--b { opacity: 1; }
+.road__meter.is-b .road__bar--b .road__bar-f { width: 93.6%; }
+.road__src { margin-top: 12px; font-size: 10.5px; color: var(--ink-3); text-align: center; }
+@media (max-width: 720px) {
+  #road { height: 480vh; padding: 0 16px; }
+  .road__stick { top: 96px; min-height: calc(100vh - 96px); }
+  .road__cap { min-height: 120px; }
+  .road__svg { max-height: 36vh; }
+  .road__bar { grid-template-columns: 84px 1fr 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-arrow { animation: none; }
+}
+
+/* road: graphic (left) + text (right) */
+.road__body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 48px; align-items: center; width: 100%; max-width: 1320px; margin: 8px auto 0; }
+.road__stage { margin-top: 0; }
+.road__svg { max-height: 64vh; }
+.road__side { text-align: left; }
+.road__cap { text-align: left; min-height: 168px; }
+.road__d { margin-left: 0; margin-right: 0; max-width: 420px; text-wrap: pretty; }
+.road__t { font-size: clamp(22px, 2.1vw, 28px); }
+.road__meter { margin: 28px 0 0; max-width: 420px; }
+.road__bar { grid-template-columns: 88px 1fr 44px; }
+.road__src { margin-top: 20px; }
+@media (max-width: 900px) {
+  .road__body { grid-template-columns: 1fr; gap: 16px; }
+  .road__cap { text-align: center; min-height: 120px; }
+  .road__d, .road__meter { margin-left: auto; margin-right: auto; }
+  .road__svg { max-height: 36vh; }
+}
+
+/* road: olive background while the case is on screen */
+body.road-green { background: #C3CC55; }
+body.road-green .hero__nav.is-fixed { background: #C3CC55; }
+body.road-green #road .section__desc, body.road-green #road .road__d, body.road-green #road .road__bar-y { color: #2A2A28; }
+body.road-green #road .road__step, body.road-green #road .road__meter-l, body.road-green #road .road__src { color: rgba(20,20,20,.62); }
+body.road-green #road .road__d b, body.road-green #road .road__bar--b .road__bar-v { color: #141414; }
+body.road-green .road__bar--b .road__bar-f { background: #FF6528; }
+.road__stick { top: 64px; min-height: calc(100vh - 64px); padding: 48px 0 32px; }
+.road__svg { max-height: 56vh; }
+@media (max-width: 720px) { .road__stick { top: 104px; min-height: calc(100vh - 104px); padding-top: 24px; } }
+.road__stick { justify-content: safe center; }
+.road__body { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); max-width: 1400px; gap: 56px; }
+.road__loop svg { width: auto; height: 94%; max-width: 92%; }
+@media (max-width: 900px) { .road__body { grid-template-columns: 1fr; gap: 16px; } }
+
+/* typeset like the step question (“누가, 무엇이 관련되어 있을까?”) */
+#essence .section__head h2.essence__lead,
+.road__t { font-family: var(--font); font-size: 22px; font-weight: 500; line-height: 1.4; letter-spacing: normal; }
+#essence .section__head h2.essence__lead { max-width: 640px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.road__cap { min-height: 150px; }
+/* road graphic 3:2 */
+.road__body { grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); max-width: 1240px; }
+.road__svg { max-height: 60vh; }
+.road__loop svg { height: auto; width: 88%; max-width: 520px; }
+.road__svg { max-height: 50vh; }
+.road__stick { padding-top: 72px; }
+.road__svg { max-height: 46vh; }
+@media (max-width: 900px) {
+  .road__body { grid-template-columns: 1fr; gap: 16px; }
+  .road__svg { max-height: 40vh; }
+}
+@media (max-width: 720px) { .road__stick { top: 150px; min-height: calc(100vh - 150px); padding-top: 16px; } }
+/* road: graphic and text closer, centered as a pair */
+.road__body { grid-template-columns: auto minmax(260px, 400px); justify-content: center; gap: 40px; margin-top: 28px; }
+.road__svg { width: min(69vh, 56vw); max-height: none; }
+@media (max-width: 900px) {
+  .road__body { grid-template-columns: 1fr; justify-content: stretch; }
+  .road__svg { width: 100%; max-height: 40vh; }
+}
+
+/* ---------- consistent section rhythm ----------
+   main section → main section : 240px (120 + 120)
+   main → its sub-part (history→essence, scope→lens) : 120px */
+#road { margin-top: 0; padding: 120px 32px; }
+#history { padding: 120px 32px 80px; }
+.road__stick, .history__stick { min-height: 0; padding: 0; justify-content: flex-start; }
+#lens { padding-top: 64px; }
+#canvas { padding-top: 70px; }
+
+/* road: story panel pops up on the olive background, then leaves */
+.road__panel {
+  background: var(--paper); border-radius: 32px; padding: 40px 48px 28px;
+  box-shadow: 0 24px 60px rgba(40, 45, 10, .18);
+  opacity: 0; transform: translateY(48px) scale(.94); transform-origin: 50% 60%;
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2, 1.3, .4, 1);
+  max-width: 1400px; margin: 0 auto; width: 100%;
+}
+.road__panel.is-pop { opacity: 1; transform: none; }
+.road__panel .road__body { margin-top: 0; }
+#road .section__head { margin-bottom: 48px; }
+/* inside the paper panel, text returns to the normal ink colours */
+body.road-green #road .road__panel .road__d, body.road-green #road .road__panel .road__bar-y { color: var(--ink-2); }
+body.road-green #road .road__panel .road__step, body.road-green #road .road__panel .road__meter-l, body.road-green #road .road__panel .road__src { color: var(--ink-3); }
+body.road-green #road .road__panel .road__d b, body.road-green #road .road__panel .road__bar--b .road__bar-v { color: var(--orange); }
+@media (max-width: 720px) { .road__panel { padding: 20px 16px 16px; border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { .road__panel { transition: opacity .3s ease; transform: none; } }
+.road__panel { width: fit-content; max-width: 100%; }
+@media (max-width: 900px) { .road__panel { width: 100%; } }
+/* road step headline: one level up — same as the sub-part heading (같은 문제, 다른 시야) */
+#road .road__t { font-family: var(--font); font-size: clamp(22px, 2.2vw, 28px); font-weight: 500; line-height: 1.3; letter-spacing: normal; }
+#road .road__d { margin-top: 12px; }
+
+/* scope: description moved under the heading → diagram alone, centred */
+.scope { grid-template-columns: min(820px, calc((100vh - 300px) * 1.5)); justify-content: center; }
+#scope .section__head { margin-bottom: 56px; }
+@media (max-width: 960px) { .scope { grid-template-columns: 1fr; } }
+.scope-box { padding-top: 209px; }
+.road__panel.is-past { opacity: .28; transform: scale(.97); }
+.rd-pill { font-family: var(--font); font-size: 17px; font-weight: 600; fill: #fff; }
+#road .road__d:empty { display: none; }
+#road .road__cap { min-height: 120px; }
+.road__ends { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.road__ends span { background: #141414; color: #fff; font-size: 16px; font-weight: 600; padding: 8px 18px; border-radius: 999px; line-height: 1; }
+.road__ends { display: none; }
+.rd-pill { font-family: var(--font); font-size: 17px; font-weight: 600; fill: #141414; }
+/* 도심·교외 labels: HTML overlay so the size stays 16px at any width */
+.road__end { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: #C3CC55; color: #141414; font-size: 16px; font-weight: 600; line-height: 1; padding: 7px 14px; border-radius: 999px; pointer-events: none; transition: opacity .5s ease; }
+.road__end--l { left: 12px; }
+.road__end--r { right: 12px; }
+.road__loop.is-on ~ .road__end, .road__stage:has(.road__loop.is-on) .road__end { opacity: 0; }
+@media (max-width: 720px) { .road__end { font-size: 13px; padding: 5px 10px; } }
+.road__end { font-size: 14px; padding: 6px 12px; }
+
+/* ---------- lens: equal label sizes, graphic edges = card edges ---------- */
+/* both svgs render at the same width; left scale 880u, right 924u → same ~14px on screen */
+.lens2 .lens__svg--bp text.svc__label:not(.lens-ic-t) { font-size: 22.3px !important; font-weight: 600; }
+#lensSvg2 text.svc__label:not(.lens-ic-t), #lensSvg2 .sys__boundary-label { font-size: 23.4px !important; font-weight: 600; }
+
+/* ---------- lens: reveal on scroll ---------- */
+/* transitions only run when a column comes in, so the hidden state applies instantly */
+.lens2__col .svc__board, .lens2__col .sys__boundary, .lens2__col .lv-pop { transform-box: fill-box; transform-origin: 50% 50%; }
+.lens2__col .lv-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.lens2__col.is-in > * { transition: opacity .6s ease, translate .7s cubic-bezier(.2,.8,.2,1); }
+.lens2__col.is-in .svc__board, .lens2__col.is-in .sys__boundary { transition: opacity .7s ease, scale .8s cubic-bezier(.2,.8,.2,1); }
+.lens2__col.is-in .lv-line { transition: stroke-dashoffset .9s ease; }
+.lens2__col.is-in .lv-pop { transition: opacity .4s ease, scale .5s cubic-bezier(.3,1.5,.5,1); }
+.lens2__col.is-in .lv-fade { transition: opacity .5s ease; }
+.lens2.lv-ready .lens2__col:not(.is-in) .lens2__label,
+.lens2.lv-ready .lens2__col:not(.is-in) .compare-card { opacity: 0; translate: 0 24px; }
+.lens2.lv-ready .lens2__col:not(.is-in) .svc__board,
+.lens2.lv-ready .lens2__col:not(.is-in) .sys__boundary { opacity: 0; scale: .9; }
+.lens2.lv-ready .lens2__col:not(.is-in) .lv-line { stroke-dashoffset: 1; }
+.lens2.lv-ready .lens2__col:not(.is-in) .lv-pop { opacity: 0; scale: 0; }
+.lens2.lv-ready .lens2__col:not(.is-in) .lv-fade { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .lens2__col *, .lens2__col > * { transition: none !important; }
+}
+
+/* ---------- journey: vertical rows — case (left) · step (right) ---------- */
+.jv { max-width: 1120px; margin: 0 auto; }
+.jv__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; font-size: 12px; letter-spacing: .06em; color: var(--ink-3); padding-bottom: 12px; }
+.jv__group { margin: 40px 0 0; padding: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.jv__group::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--olive); }
+.jv__group--b::before { background: var(--orange); }
+.jv__cols + .jv__group { margin-top: 8px; }
+.jv__row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 28px 0; border-top: 1px solid rgba(20,20,20,.12); align-items: start; }
+.jv__case { display: grid; grid-template-columns: 168px 1fr; gap: 20px; align-items: start; }
+.jv__mini svg { width: 168px; height: auto; display: block; }
+.jv__case p { font-size: 16px; line-height: 1.65; color: var(--ink); margin: 0; }
+.jv__num { font-size: 12px; color: var(--ink-3); letter-spacing: .04em; display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.jv__num span { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--olive); letter-spacing: 0; }
+.jv__num span[data-group="b"] { background: var(--orange); }
+.jv__step h3 { font-family: var(--font-head); font-size: 24px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 8px; }
+.jv__q { font-size: 18px; font-weight: 500; line-height: 1.4; margin: 0 0 8px; }
+.jv__desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 0 0 14px; }
+.jv__map { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.jv__map svg { width: 64px; height: 40px; background: var(--paper-2); border-radius: 6px; transition: transform .25s ease; }
+.jv__map:hover svg { transform: scale(1.08); }
+.jv__map span { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.jv__map em { display: block; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+.jv__note { max-width: 1120px; margin: 28px auto 0; font-size: 12px; color: var(--ink-3); border-top: 1px solid rgba(20,20,20,.12); padding-top: 16px; }
+.jv--anim .jv__row { opacity: 0; translate: 0 28px; transition: opacity .6s ease, translate .7s cubic-bezier(.2,.8,.2,1); }
+.jv--anim .jv__row.is-in { opacity: 1; translate: 0 0; }
+.jv--anim .jv__row .jv__step { transition: opacity .6s ease .15s; }
+.jv--anim .jv__row:not(.is-in) .jv__step { opacity: 0; }
+@media (max-width: 900px) {
+  .jv__cols { display: none; }
+  .jv__row { grid-template-columns: 1fr; gap: 16px; }
+  .jv__case { grid-template-columns: 120px 1fr; }
+  .jv__mini svg { width: 120px; }
+}
+.jv__map svg { height: auto; aspect-ratio: auto; }
+.jv__map.is-static { cursor: default; }
+.jv__map.is-static:hover svg { transform: none; }
+
+/* ---------- journey v2: steps (left) · timeline axis (centre) · case (right) ---------- */
+.jv { position: relative; max-width: 1160px; }
+.jv__cols, .jv__row { grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); gap: 0 40px; }
+.jv__cols span:first-child { text-align: right; }
+.jv__line { position: absolute; left: 50%; top: 40px; bottom: 0; width: 3px; margin-left: -1.5px; background: rgba(20,20,20,.12); border-radius: 2px; }
+.jv__line i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--ink); border-radius: 2px; }
+.jv__row { position: relative; border-top: 0; padding: 40px 0; }
+.jv__group { position: relative; justify-content: center; margin: 32px 0 0; z-index: 1; }
+.jv__group::before { display: none; }
+.jv__group { font-size: 13px; }
+.jv__group { background: none; }
+.jv__group span, .jv__group { }
+.jv__group--a, .jv__group--b { width: max-content; margin-left: auto; margin-right: auto; padding: 6px 14px; border-radius: 999px; background: var(--olive); color: var(--ink); }
+.jv__group--b { background: var(--orange); }
+/* step (left, emphasised) */
+.jv__step { text-align: right; }
+.jv__en { font-size: 12px; letter-spacing: .06em; color: var(--ink-3); margin: 0 0 6px; }
+.jv__step h3 { font-size: clamp(30px, 3vw, 40px); margin: 0 0 10px; }
+.jv__q { font-size: 20px; }
+.jv__desc { margin-left: auto; max-width: 440px; }
+.jv__map { flex-direction: row-reverse; text-align: right; }
+/* node on the axis */
+.jv__node { display: flex; justify-content: center; padding-top: 18px; }
+.jv__node span { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-size: 24px; color: var(--ink); background: var(--paper); border: 3px solid rgba(20,20,20,.2); transition: background .35s ease, border-color .35s ease, transform .35s cubic-bezier(.3,1.5,.5,1); }
+.jv__row.is-reached .jv__node span { background: var(--olive); border-color: var(--ink); transform: scale(1.06); }
+.jv__row.is-reached[data-group="b"] .jv__node span { background: var(--orange); }
+/* case (right) */
+.jv__case { grid-template-columns: 150px 1fr; padding-top: 18px; }
+.jv__mini svg { width: 150px; }
+.jv__case p { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 900px) {
+  .jv__cols { display: none; }
+  .jv__line { left: 28px; }
+  .jv__row { grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; }
+  .jv__node { grid-column: 1; grid-row: 1 / span 2; padding-top: 0; }
+  .jv__step { grid-column: 2; text-align: left; }
+  .jv__case { grid-column: 2; grid-template-columns: 110px 1fr; padding-top: 16px; }
+  .jv__mini svg { width: 110px; }
+  .jv__desc { margin-left: 0; }
+  .jv__map { flex-direction: row; text-align: left; }
+  .jv__group--a, .jv__group--b { margin-left: 0; }
+}
+
+/* ---------- journey v3: zig-zag timeline (reference style) ---------- */
+.jv { max-width: 1080px; padding-top: 8px; }
+.jv__line { top: 0; width: 2px; margin-left: -1px; background: rgba(20,20,20,.18); }
+.jv__row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; padding: 0 0 24px; align-items: start; }
+.jv__group { margin: 24px auto 28px; }
+/* shared head: badge/mini at the outer end, dashed line to the axis, dot on the axis */
+.jv__head { display: flex; align-items: center; position: relative; margin-bottom: 18px; }
+.jv__dash { flex: 1; height: 0; border-top: 2px dashed rgba(20,20,20,.35); }
+.jv__head::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--ink); }
+/* step: left column */
+.jv__step { grid-column: 1; padding-right: 40px; text-align: right; }
+.jv__step .jv__head { margin-right: -40px; }
+.jv__step .jv__head::after { right: -5px; }
+.jv__badge { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-size: 28px; color: var(--ink); background: var(--olive); transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.jv__row[data-group="b"] .jv__badge { background: var(--orange); }
+.jv__row.is-reached .jv__badge { transform: scale(1.08); }
+.jv__en { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--ink); margin: 0 0 6px; }
+.jv__en em { font-style: normal; font-weight: 400; letter-spacing: .04em; color: var(--ink-3); margin-left: 8px; }
+.jv__step h3 { font-family: var(--font-head); font-size: clamp(30px, 3vw, 40px); font-weight: 400; letter-spacing: -.02em; margin: 0 0 10px; }
+.jv__q { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+.jv__desc { font-size: 14px; max-width: 420px; margin: 0 0 14px auto; }
+/* case: right column, dropped half a step (zig-zag) */
+.jv__case { grid-column: 2; padding-left: 40px; margin-top: 150px; text-align: left; display: block; }
+.jv__case .jv__head { margin-left: -40px; }
+.jv__case .jv__head::after { left: -5px; }
+.jv__mini { flex: none; }
+.jv__mini svg { width: 132px; display: block; }
+.jv__case .jv__en { color: var(--ink-3); }
+.jv__ct { font-size: 15px; line-height: 1.65; color: var(--ink-2); max-width: 420px; margin: 0; }
+.jv__row + .jv__row, .jv__group + .jv__row { margin-top: -110px; }
+.jv__group + .jv__row { margin-top: 0; }
+@media (max-width: 900px) {
+  .jv__line { left: 20px; }
+  .jv__row { grid-template-columns: minmax(0,1fr); padding-left: 44px; }
+  .jv__row + .jv__row { margin-top: 0; }
+  .jv__step, .jv__case { grid-column: 1; padding: 0; text-align: left; margin-top: 0; }
+  .jv__case { margin-top: 20px; }
+  .jv__step .jv__head, .jv__case .jv__head { margin: 0 0 14px -24px; flex-direction: row; }
+  .jv__step .jv__head { flex-direction: row-reverse; justify-content: flex-end; }
+  .jv__step .jv__head::after, .jv__case .jv__head::after { left: -5px; right: auto; }
+  .jv__dash { flex: 0 0 16px; }
+  .jv__badge { width: 48px; height: 48px; font-size: 22px; }
+  .jv__mini svg { width: 110px; }
+  .jv__desc { margin-left: 0; }
+  .jv__map { flex-direction: row; text-align: left; }
+  .jv__group--a, .jv__group--b { margin-left: 0; }
+}
+.jv__row + .jv__row { margin-top: 0; }
+.jv__row { padding-bottom: 56px; }
+.jv__case { margin-top: 120px; }
+@media (max-width: 900px) { .jv__case { margin-top: 20px; } .jv__row { padding-bottom: 40px; } }
+/* group a = blue; case sits level with its step */
+.jv__group--a { background: var(--blue); }
+.jv__badge { background: var(--blue); }
+.jv__row[data-group="b"] .jv__badge { background: var(--orange); }
+.jv__case { margin-top: 0; }
+.jv__head { min-height: 88px; }
+@media (max-width: 900px) { .jv__case { margin-top: 20px; } .jv__head { min-height: 0; } }
+.jv__head { height: 96px; min-height: 0; }
+.jv__mini svg { width: auto; height: 90px; }
+@media (max-width: 900px) { .jv__head { height: auto; } .jv__mini svg { height: 76px; } }
+.jv__case, .jv__step { padding-top: 0; }
+
+/* journey: intro image under the heading, Pretendard step titles, bigger case images on top */
+#journey .section__head h2 { margin-bottom: 28px; }
+.jv__hero { display: flex; justify-content: center; margin: 0 0 28px; }
+.jv__hero svg { width: min(320px, 70vw); height: auto; display: block; }
+.jv__step h3 { font-family: var(--font); font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.01em; }
+.jv__head { height: 124px; }
+.jv__case .jv__dash { flex: 0 0 40px; }
+.jv__case .jv__head { justify-content: flex-start; }
+.jv__mini svg { height: 117px; width: auto; }
+@media (max-width: 900px) { .jv__head { height: auto; } .jv__mini svg { height: 99px; } .jv__case .jv__dash { flex: 0 0 16px; } }
+.jv__hero svg { width: min(560px, 86vw); height: auto; }
+/* case: the step's dashed line runs straight through; picture aligns with "STEP n" */
+.jv__head--through { margin-left: -40px; }
+.jv__case .jv__head--through .jv__dash { flex: 1; }
+.jv__case .jv__head--through::after { display: none; }
+.jv__case .jv__mini { margin-bottom: 14px; }
+.jv__case .jv__mini svg { height: 117px; width: auto; }
+@media (max-width: 900px) { .jv__head--through { display: none; } }
+.jv__hero svg { width: min(373px, 70vw); }
+.jv__heads { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 8px; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.jv__heads span { padding: 0 40px; }
+.jv__heads span:first-child { text-align: right; }
+.jv__heads span { background: var(--paper); }
+/* case: one beige card, picture on top and the text inside */
+.jv__card { width: 340px; max-width: 100%; background: #E9E5D9; border-radius: 16px; overflow: hidden; }
+.jv__case .jv__card .jv__mini { margin: 0; }
+.jv__case .jv__card .jv__mini svg { width: 100%; height: auto; display: block; }
+.jv__card .jv__ct { padding: 4px 22px 22px; font-size: 15px; color: var(--ink); max-width: none; }
+@media (max-width: 900px) { .jv__heads { display: none; } .jv__card { width: 100%; } }
+.jv__card { width: 280px; }
+.jv__heads span { background: none; }
+/* even rhythm: column titles → group pill → first dashed line */
+.jv__group--a, .jv__group--b { margin-bottom: -34px; position: relative; z-index: 2; }
+.jv__heads + .jv__line + .jv__group--a, .jv__group--a { margin-top: 44px; }
+.jv__group--a, .jv__group--b { margin-bottom: -6px; }
+
 </style>
 </head>
 <body>
@@ -627,7 +1053,39 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
 
     <div class="hero__def">
       <p class="hero__src">Systemic Design Association, Jones(2021), Design Council의 정의를 종합</p>
-    <div class="hero__nav-slot"><nav class="hero__nav" aria-label="섹션 이동"><a href="#essence">시스테믹 디자인의 본질</a><a href="#scope">더 큰 차원의 디자인</a><a href="#journey">시스테믹 디자인의 7단계</a><a href="#canvas">툴키트</a></nav></div>
+    <div class="hero__nav-slot"><nav class="hero__nav" aria-label="섹션 이동"><a href="#road">시스테믹 디자인, 왜 필요할까?</a><a href="#history">시스테믹 디자인의 역사</a><a href="#scope">더 큰 차원의 디자인</a><a href="#journey">시스테믹 디자인의 7단계</a><a href="#canvas">툴키트</a></nav></div>
+    </div>
+  </section>
+
+  <!-- ROAD (case) -->
+  <section class="section" id="road">
+    <div class="road__stick">
+      <div class="section__head">
+        <h2>시스테믹 디자인, 왜 필요할까?</h2>
+        <p class="section__desc">문제 해결만이 정답일까요?<br>미국 휴스턴의 고속도로에서 실제로 있었던 일이에요. 스크롤을 내려 보세요.</p>
+      </div>
+      <div class="road__panel">
+      <div class="road__body">
+        <div class="road__stage">
+          <span class="road__end road__end--l" aria-hidden="true">← 도심</span>
+          <span class="road__end road__end--r" aria-hidden="true">교외 →</span>
+          <svg class="road__svg" viewBox="0 0 900 600" role="img" aria-label="고속도로를 넓힌 뒤 잠시 빨라졌다가, 교외 개발과 운전 증가로 다시 막히는 과정을 보여주는 애니메이션"></svg>
+          <div class="road__loop" aria-hidden="true"></div>
+        </div>
+        <div class="road__side">
+          <div class="road__cap" aria-live="polite">
+            <p class="road__step"><span class="road__num">1/6</span></p>
+            <p class="road__t"></p>
+            <p class="road__d"></p>
+          </div>
+          <div class="road__meter" aria-hidden="true">
+            
+            <div class="road__bar road__bar--a"><span class="road__bar-y">2011</span><span class="road__bar-f"></span><span class="road__bar-v">기준</span></div>
+            <div class="road__bar road__bar--b"><span class="road__bar-y">2014</span><span class="road__bar-f"></span><span class="road__bar-v">+51%</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -640,14 +1098,14 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
         <h2>시스테믹 디자인은 어떻게 생겨났을까</h2>
         <p class="section__desc">따로 흐르던 두 흐름, 시스템 사고와 디자인이 사회 문제의 복잡함 앞에서 만났습니다.<br>스크롤을 내리면 두 흐름이 이어지고, 점을 누르면 그 시점의 이야기를 볼 수 있습니다.</p>
       </div>
-      <svg class="history__svg" viewBox="0 30 1200 340" role="img" aria-label="시스템 사고와 디자인, 두 흐름이 2012년에 만나 시스테믹 디자인이 되기까지의 연표"><path class="hs hs--sys" pathLength="1" d="M150 100 H630 C710 100 740 210 800 210" stroke="#5FA8EA"/><path class="hs hs--des" pathLength="1" d="M150 320 H630 C710 320 740 210 800 210" stroke="#FF6528"/><path class="hs hs--sd" pathLength="1" d="M800 210 H1170" stroke="#C3CC55"/><text x="140" y="106" text-anchor="end" class="hl-lane">시스템 사고</text><text x="140" y="326" text-anchor="end" class="hl-lane">디자인</text><text x="1170" y="304" text-anchor="end" class="hl-lane hl-lane--sd">시스테믹 디자인</text><g class="hm hm--sys" data-i="0" tabindex="0" role="button" aria-label="1930년대 일반 시스템 이론"><circle class="hm__hit" cx="220" cy="100" r="26"/><circle class="hm__ring" cx="220" cy="100" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="220" cy="100" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="220" y="72" text-anchor="middle">1930년대</text><text class="hm__ti" x="220" y="140" text-anchor="middle">일반 시스템 이론</text></g><g class="hm hm--sys" data-i="1" tabindex="0" role="button" aria-label="1948 사이버네틱스"><circle class="hm__hit" cx="340" cy="100" r="26"/><circle class="hm__ring" cx="340" cy="100" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="340" cy="100" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="340" y="72" text-anchor="middle">1948</text><text class="hm__ti" x="340" y="140" text-anchor="middle">사이버네틱스</text></g><g class="hm hm--des" data-i="2" tabindex="0" role="button" aria-label="1960~70년대 디자인 방법론 운동"><circle class="hm__hit" cx="420" cy="320" r="26"/><circle class="hm__ring" cx="420" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="420" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="420" y="364" text-anchor="middle">1960~70년대</text><text class="hm__ti" x="420" y="296" text-anchor="middle">디자인 방법론 운동</text></g><g class="hm hm--des" data-i="3" tabindex="0" role="button" aria-label="1973 사악한 문제"><circle class="hm__hit" cx="520" cy="320" r="26"/><circle class="hm__ring" cx="520" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="520" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="520" y="364" text-anchor="middle">1973</text><text class="hm__ti" x="520" y="296" text-anchor="middle">사악한 문제</text></g><g class="hm hm--des" data-i="4" tabindex="0" role="button" aria-label="1992 디자인의 네 영역"><circle class="hm__hit" cx="630" cy="320" r="26"/><circle class="hm__ring" cx="630" cy="320" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="630" cy="320" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="630" y="364" text-anchor="middle">1992</text><text class="hm__ti" x="630" y="296" text-anchor="middle">디자인의 네 영역</text></g><g class="hm hm--sd" data-i="5" tabindex="0" role="button" aria-label="2012 두 흐름이 만나다"><circle class="hm__hit" cx="800" cy="210" r="26"/><circle class="hm__ring" cx="800" cy="210" r="22" stroke="#C3CC55"/><circle class="hm__dot" cx="800" cy="210" r="14" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="800" y="182" text-anchor="middle">2012</text><text class="hm__ti" x="800" y="252" text-anchor="middle">두 흐름이 만나다</text></g><g class="hm hm--sd" data-i="6" tabindex="0" role="button" aria-label="2018 학회와 툴킷"><circle class="hm__hit" cx="920" cy="210" r="26"/><circle class="hm__ring" cx="920" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="920" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="920" y="254" text-anchor="middle">2018</text><text class="hm__ti" x="920" y="186" text-anchor="middle">학회와 툴킷</text></g><g class="hm hm--sd" data-i="7" tabindex="0" role="button" aria-label="2021 Design Council"><circle class="hm__hit" cx="1030" cy="210" r="26"/><circle class="hm__ring" cx="1030" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1030" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1030" y="182" text-anchor="middle">2021</text><text class="hm__ti" x="1030" y="252" text-anchor="middle">더블 다이아몬드 개정</text></g><g class="hm hm--sd" data-i="8" tabindex="0" role="button" aria-label="2022 학술지 Contexts"><circle class="hm__hit" cx="1130" cy="210" r="26"/><circle class="hm__ring" cx="1130" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1130" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1130" y="254" text-anchor="middle">2022</text><text class="hm__ti" x="1130" y="186" text-anchor="middle">학술지 Contexts</text></g></svg>
-      <div class="history__panel" id="historyPanel" aria-live="polite"></div>
+      <div class="history__stage"><svg class="history__svg" viewBox="0 -30 1200 470" role="img" aria-label="시스템 사고와 디자인, 두 흐름이 2012년에 만나 시스테믹 디자인이 되기까지의 연표"><path class="hs hs--sys" pathLength="1" d="M150 40 H610 C720 40 730 210 800 210" stroke="#5FA8EA"/><path class="hs hs--des" pathLength="1" d="M150 380 H610 C720 380 730 210 800 210" stroke="#FF6528"/><path class="hs hs--sd" pathLength="1" d="M800 210 H1170" stroke="#C3CC55"/><text x="140" y="46" text-anchor="end" class="hl-lane">시스템 사고</text><text x="140" y="386" text-anchor="end" class="hl-lane">디자인</text><text x="1170" y="304" text-anchor="end" class="hl-lane hl-lane--sd">시스테믹 디자인</text><g class="hm hm--sys" data-i="0" tabindex="0" role="button" aria-label="1930년대 일반 시스템 이론"><circle class="hm__hit" cx="220" cy="40" r="26"/><circle class="hm__ring" cx="220" cy="40" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="220" cy="40" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="220" y="12" text-anchor="middle">1930년대</text><text class="hm__ti" x="220" y="80" text-anchor="middle">일반 시스템 이론</text></g><g class="hm hm--sys" data-i="1" tabindex="0" role="button" aria-label="1948 사이버네틱스"><circle class="hm__hit" cx="340" cy="40" r="26"/><circle class="hm__ring" cx="340" cy="40" r="18" stroke="#5FA8EA"/><circle class="hm__dot" cx="340" cy="40" r="10" fill="#fff" stroke="#5FA8EA"/><text class="hm__yr" x="340" y="12" text-anchor="middle">1948</text><text class="hm__ti" x="340" y="80" text-anchor="middle">사이버네틱스</text></g><g class="hm hm--des" data-i="2" tabindex="0" role="button" aria-label="1960~70년대 디자인 방법론 운동"><circle class="hm__hit" cx="370" cy="380" r="26"/><circle class="hm__ring" cx="370" cy="380" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="370" cy="380" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="370" y="424" text-anchor="middle">1960~70년대</text><text class="hm__ti" x="370" y="356" text-anchor="middle">디자인 방법론 운동</text></g><g class="hm hm--des" data-i="3" tabindex="0" role="button" aria-label="1973 사악한 문제"><circle class="hm__hit" cx="500" cy="380" r="26"/><circle class="hm__ring" cx="500" cy="380" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="500" cy="380" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="500" y="356" text-anchor="middle">1973</text><text class="hm__ti" x="500" y="412" text-anchor="middle"><tspan x="500">사악한 문제</tspan><tspan x="500" dy="17">(wicked problems)</tspan></text></g><g class="hm hm--des" data-i="4" tabindex="0" role="button" aria-label="1992 디자인의 네 영역"><circle class="hm__hit" cx="630" cy="380" r="26"/><circle class="hm__ring" cx="630" cy="380" r="18" stroke="#FF6528"/><circle class="hm__dot" cx="630" cy="380" r="10" fill="#fff" stroke="#FF6528"/><text class="hm__yr" x="630" y="424" text-anchor="middle">1992</text><text class="hm__ti" x="630" y="356" text-anchor="middle">디자인의 네 영역</text></g><g class="hm hm--sd" data-i="5" tabindex="0" role="button" aria-label="2012 두 흐름의 만남"><circle class="hm__hit" cx="800" cy="210" r="26"/><circle class="hm__ring" cx="800" cy="210" r="22" stroke="#C3CC55"/><circle class="hm__dot" cx="800" cy="210" r="14" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="800" y="182" text-anchor="middle">2012</text><text class="hm__ti" x="800" y="252" text-anchor="middle">두 흐름의 만남</text></g><g class="hm hm--sd" data-i="6" tabindex="0" role="button" aria-label="2018 학회와 툴킷"><circle class="hm__hit" cx="920" cy="210" r="26"/><circle class="hm__ring" cx="920" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="920" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="920" y="254" text-anchor="middle">2018</text><text class="hm__ti" x="920" y="186" text-anchor="middle">학회와 툴킷</text></g><g class="hm hm--sd" data-i="7" tabindex="0" role="button" aria-label="2021 Design Council"><circle class="hm__hit" cx="1030" cy="210" r="26"/><circle class="hm__ring" cx="1030" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1030" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1030" y="182" text-anchor="middle">2021</text><text class="hm__ti" x="1030" y="252" text-anchor="middle">더블 다이아몬드 개정</text></g><g class="hm hm--sd" data-i="8" tabindex="0" role="button" aria-label="2022 학술지 Contexts"><circle class="hm__hit" cx="1130" cy="210" r="26"/><circle class="hm__ring" cx="1130" cy="210" r="18" stroke="#C3CC55"/><circle class="hm__dot" cx="1130" cy="210" r="10" fill="#fff" stroke="#C3CC55"/><text class="hm__yr" x="1130" y="254" text-anchor="middle">2022</text><text class="hm__ti" x="1130" y="186" text-anchor="middle">학술지 Contexts</text></g></svg><div class="history__cap" id="historyPanel" aria-live="polite"></div></div>
+      
     </div>
   </section>
 
   <section class="section" id="essence">
     <div class="section__head">
-      <h2>시스테믹 디자인의 본질</h2>
+      <h2 class="essence__lead">시스테믹 디자인은 시스템 사고와 디자인을 한 과정으로 묶어, 시스템을 이해한 것을 바탕으로 개입합니다.</h2>
     </div>
     <div class="essence">
       <svg class="essence__svg" viewBox="0 0 640 320" role="img" aria-label="시스템 사고와 디자인이 겹치는 곳이 시스테믹 디자인"><defs><clipPath id="essA"><circle id="essClip" cx="240" cy="160" r="150"/></clipPath></defs><g class="ess-a"><circle cx="240" cy="160" r="150" fill="#5FA8EA"/><g transform="translate(165 112) scale(.5)"><line x1="-50" y1="-30" x2="10" y2="-50" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="10" y1="-50" x2="50" y2="-10" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="50" y1="-10" x2="20" y2="40" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="20" y1="40" x2="-40" y2="30" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="-40" y1="30" x2="-50" y2="-30" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="0" y1="0" x2="-50" y2="-30" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="0" y1="0" x2="50" y2="-10" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="0" y1="0" x2="20" y2="40" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><line x1="0" y1="0" x2="10" y2="-50" stroke="#141414" stroke-width="4" stroke-opacity=".75"/><circle class="ess-node" style="--i:1" cx="-50" cy="-30" r="12" fill="#F5A623"/><circle class="ess-node" style="--i:2" cx="10" cy="-50" r="12" fill="#C3CC55"/><circle class="ess-node" style="--i:3" cx="50" cy="-10" r="12" fill="#F5A623"/><circle class="ess-node" style="--i:4" cx="20" cy="40" r="12" fill="#F2B5C8"/><circle class="ess-node" style="--i:5" cx="-40" cy="30" r="12" fill="#C3CC55"/><circle class="ess-node" style="--i:0" cx="0" cy="0" r="16" fill="#FF6528"/></g><text x="165" y="186" text-anchor="middle" class="ess__t ess__t--light">시스템 사고</text></g><g class="ess-b"><circle cx="400" cy="160" r="150" fill="#FF6528"/><g transform="translate(478 118) scale(.48)"><rect class="ess-blk" style="--i:0" x="-60" y="10" width="70" height="46" fill="#5FA8EA"/><rect class="ess-blk" style="--i:1" x="14" y="10" width="46" height="46" fill="#F5A623"/><rect class="ess-blk" style="--i:2" x="-36" y="-40" width="60" height="46" fill="#F2B5C8"/><path class="ess-blk" style="--i:3" d="M16 6 L38 -40 L60 6 Z" fill="#C3CC55"/><circle class="ess-blk" style="--i:4" cx="-6" cy="-66" r="22" fill="#9FD0E8"/></g><text x="475" y="186" text-anchor="middle" class="ess__t">디자인</text></g><g class="ess-mid"><circle id="essLens" cx="400" cy="160" r="150" fill="#C3CC55" clip-path="url(#essA)"/><g class="ess-label"><text x="320" y="154" text-anchor="middle" class="ess__t ess__t--key">시스테믹</text><text x="320" y="184" text-anchor="middle" class="ess__t ess__t--key">디자인</text></g></g></svg>
@@ -661,7 +1119,6 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
           <p>무언가를 만들고, 상황에 직접 개입해 바꿉니다.</p>
         </div>
       </div>
-      <p class="essence__sum">시스테믹 디자인은 이 둘을 한 과정으로 묶어, 시스템을 이해한 것을 바탕으로 개입합니다.</p>
       <p class="note note--center">Systemic Design Association은 시스테믹 디자인을 '시스템 사고를 디자인 방법론에 결합한 인터디시플린'으로 정의합니다.<br>시스템 사고의 성향은 Jones(2014)의 설명을 옮겼습니다.</p>
     </div>
   </section>
@@ -670,6 +1127,7 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
   <section class="section" id="scope">
     <div class="section__head">
       <h2>디자인의 대상을 더 큰 차원으로</h2>
+      <p class="section__desc">Richard Buchanan은 1992년, 디자인이 일어나는 영역을 네 가지로 나눴습니다.<br>상자에 마우스를 올려 각 영역을 살펴보세요.</p>
     </div>
 
     <div class="scope-box">
@@ -681,11 +1139,6 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
           <button class="order order--2" data-order="2"><span class="order__name">사물</span></button>
           <button class="order order--1" data-order="1"><span class="order__name">기호</span></button>
         </div>
-
-        <p class="scope__side">
-          Richard Buchanan은 1992년, 디자인이 일어나는 영역을 네 가지로 나눴습니다. 상자에 마우스를 올려 각 영역을 살펴보세요.<br><br>
-          서비스 디자인은 세 번째, 시스테믹 디자인은 네 번째 영역에 있습니다.
-        </p>
       </div>
       <p class="scope__mnote" id="scopeMnote" aria-live="polite"></p>
       <p class="note">※ 네 영역은 위계나 우열이 아니라 디자인 대상이 넓어지는 방향을 보여주는 틀로 사용했습니다. 이 틀이 실제 방법론의 차이를 충분히 설명하지 못한다는 비판도 있습니다.</p>
@@ -704,7 +1157,7 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
     <div class="lens2">
       <div class="lens2__col lens-view">
         <p class="lens2__label lens2__label--svc">서비스 디자인의 시야</p>
-        <svg class="lens__svg lens__svg--bp" viewBox="-40 -35 980 530" id="lensSvg" role="img" aria-label="서비스 블루프린트: 사용자 행동, 접점, 후방 지원"><g class="svc"><rect x="20" y="40" width="880" height="430" rx="36" class="svc__frame svc__board"/><text x="460" y="16" text-anchor="middle" class="svc__label">한 사용자의 서비스 여정</text><text x="44" y="112" class="bp-lane">사용자 행동</text><text x="44" y="222" class="bp-lane">접점</text><text x="44" y="402" class="bp-lane">후방 지원</text><g class="sys__links"><line x1="222" y1="130" x2="222" y2="196"/><line x1="222" y1="260" x2="222" y2="374"/><line x1="375" y1="130" x2="375" y2="196"/><line x1="375" y1="260" x2="375" y2="374"/><line x1="528" y1="130" x2="528" y2="196"/><line x1="528" y1="260" x2="528" y2="374"/><line x1="681" y1="130" x2="681" y2="196"/><line x1="681" y1="260" x2="681" y2="374"/><line x1="834" y1="130" x2="834" y2="196"/><line x1="834" y1="260" x2="834" y2="374"/></g><line x1="222" y1="96" x2="834" y2="96" class="svc__line"/><g class="svc__dots"><circle cx="222" cy="96" r="10"/><circle cx="375" cy="96" r="10"/><circle cx="528" cy="96" r="10"/><circle cx="681" cy="96" r="10"/><circle cx="834" cy="96" r="10"/></g><text x="222" y="132" text-anchor="middle" class="bp-step">알게 됨</text><text x="375" y="132" text-anchor="middle" class="bp-step">찾아감</text><text x="528" y="132" text-anchor="middle" class="bp-step">이용함</text><text x="681" y="132" text-anchor="middle" class="bp-step">해결됨</text><text x="834" y="132" text-anchor="middle" class="bp-step">다시 옴</text><g class="sys__node"><circle cx="222" cy="228" r="30"/><g transform="translate(222 228)"><path d="M-14 -6 L4 -14 V14 L-14 6 Z" fill="#FF6528"/><rect x="-20" y="-6" width="8" height="12" fill="#F5A623"/><path d="M8 -6 q6 6 0 12" fill="none" stroke="#FF6528" stroke-width="3" stroke-linecap="round"/></g><text x="222" y="285" text-anchor="middle" class="bp-small">광고·안내</text></g><g class="sys__node"><circle cx="375" cy="228" r="30"/><g transform="translate(375 228)"><rect x="-11" y="-17" width="22" height="34" rx="4" fill="#5FA8EA"/><rect x="-7" y="-11" width="14" height="18" fill="#fff"/><rect x="-5" y="-8" width="10" height="3" fill="#F5A623"/><rect x="-5" y="-2" width="7" height="3" fill="#C3CC55"/><circle cx="0" cy="12" r="2" fill="#fff"/></g><text x="375" y="285" text-anchor="middle" class="bp-small">웹·앱</text></g><g class="sys__node"><circle cx="528" cy="228" r="30"/><g transform="translate(528 228)"><circle cx="0" cy="-10" r="6" fill="#D89A78"/><rect x="-8" y="-4" width="16" height="10" rx="4" fill="#2E8B6E"/><rect x="-18" y="4" width="36" height="12" fill="#F5A623"/></g><text x="528" y="285" text-anchor="middle" class="bp-small">창구</text></g><g class="sys__node"><circle cx="681" cy="228" r="30"/><g transform="translate(681 228)"><circle cx="0" cy="-4" r="9" fill="#C98B6B"/><path d="M-12 -4 a12 12 0 0 1 24 0" fill="none" stroke="#141414" stroke-width="3"/><rect x="-14" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="9" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="-10" y="7" width="20" height="10" rx="5" fill="#F2B5C8"/></g><text x="681" y="285" text-anchor="middle" class="bp-small">상담원</text></g><g class="sys__node"><circle cx="834" cy="228" r="30"/><g transform="translate(834 228)"><path d="M-16 -12 H14 a4 4 0 0 1 4 4 V6 a4 4 0 0 1 -4 4 H-4 L-12 16 V10 H-16 a4 4 0 0 1 -4 -4 V-8 a4 4 0 0 1 4 -4 Z" fill="#C3CC55"/><circle cx="-8" cy="-1" r="2.2" fill="#fff"/><circle cx="0" cy="-1" r="2.2" fill="#fff"/><circle cx="8" cy="-1" r="2.2" fill="#fff"/></g><text x="834" y="285" text-anchor="middle" class="bp-small">알림 문자</text></g><line x1="40" y1="320" x2="880" y2="320" class="bp-vis"/><text x="880" y="346" text-anchor="end" class="bp-tiny">가시선 — 여기 아래는 사용자에게 보이지 않음</text><g><rect x="158" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="222" y="403" text-anchor="middle" class="bp-small">홍보 기획</text></g><g><rect x="311" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="375" y="403" text-anchor="middle" class="bp-small">예약 시스템</text></g><g><rect x="464" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="528" y="403" text-anchor="middle" class="bp-small">직원 교육</text></g><g><rect x="617" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="681" y="403" text-anchor="middle" class="bp-small">상담 매뉴얼</text></g><g><rect x="770" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="834" y="403" text-anchor="middle" class="bp-small">고객 데이터</text></g></g></svg>
+        <svg class="lens__svg lens__svg--bp" viewBox="20 -35 880 530" id="lensSvg" role="img" aria-label="서비스 블루프린트: 사용자 행동, 접점, 후방 지원"><g class="svc"><rect x="20" y="40" width="880" height="430" rx="36" class="svc__frame svc__board"/><text x="460" y="16" text-anchor="middle" class="svc__label">한 사용자의 서비스 여정</text><text x="44" y="112" class="bp-lane">사용자 행동</text><text x="44" y="222" class="bp-lane">접점</text><text x="44" y="402" class="bp-lane">후방 지원</text><g class="sys__links"><line x1="222" y1="130" x2="222" y2="196"/><line x1="222" y1="260" x2="222" y2="374"/><line x1="375" y1="130" x2="375" y2="196"/><line x1="375" y1="260" x2="375" y2="374"/><line x1="528" y1="130" x2="528" y2="196"/><line x1="528" y1="260" x2="528" y2="374"/><line x1="681" y1="130" x2="681" y2="196"/><line x1="681" y1="260" x2="681" y2="374"/><line x1="834" y1="130" x2="834" y2="196"/><line x1="834" y1="260" x2="834" y2="374"/></g><line x1="222" y1="96" x2="834" y2="96" class="svc__line"/><g class="svc__dots"><circle cx="222" cy="96" r="10"/><circle cx="375" cy="96" r="10"/><circle cx="528" cy="96" r="10"/><circle cx="681" cy="96" r="10"/><circle cx="834" cy="96" r="10"/></g><text x="222" y="132" text-anchor="middle" class="bp-step">알게 됨</text><text x="375" y="132" text-anchor="middle" class="bp-step">찾아감</text><text x="528" y="132" text-anchor="middle" class="bp-step">이용함</text><text x="681" y="132" text-anchor="middle" class="bp-step">해결됨</text><text x="834" y="132" text-anchor="middle" class="bp-step">다시 옴</text><g class="sys__node"><circle cx="222" cy="228" r="30"/><g transform="translate(222 228)"><path d="M-14 -6 L4 -14 V14 L-14 6 Z" fill="#FF6528"/><rect x="-20" y="-6" width="8" height="12" fill="#F5A623"/><path d="M8 -6 q6 6 0 12" fill="none" stroke="#FF6528" stroke-width="3" stroke-linecap="round"/></g><text x="222" y="285" text-anchor="middle" class="bp-small">광고·안내</text></g><g class="sys__node"><circle cx="375" cy="228" r="30"/><g transform="translate(375 228)"><rect x="-11" y="-17" width="22" height="34" rx="4" fill="#5FA8EA"/><rect x="-7" y="-11" width="14" height="18" fill="#fff"/><rect x="-5" y="-8" width="10" height="3" fill="#F5A623"/><rect x="-5" y="-2" width="7" height="3" fill="#C3CC55"/><circle cx="0" cy="12" r="2" fill="#fff"/></g><text x="375" y="285" text-anchor="middle" class="bp-small">웹·앱</text></g><g class="sys__node"><circle cx="528" cy="228" r="30"/><g transform="translate(528 228)"><circle cx="0" cy="-10" r="6" fill="#D89A78"/><rect x="-8" y="-4" width="16" height="10" rx="4" fill="#2E8B6E"/><rect x="-18" y="4" width="36" height="12" fill="#F5A623"/></g><text x="528" y="285" text-anchor="middle" class="bp-small">창구</text></g><g class="sys__node"><circle cx="681" cy="228" r="30"/><g transform="translate(681 228)"><circle cx="0" cy="-4" r="9" fill="#C98B6B"/><path d="M-12 -4 a12 12 0 0 1 24 0" fill="none" stroke="#141414" stroke-width="3"/><rect x="-14" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="9" y="-6" width="5" height="9" rx="2" fill="#141414"/><rect x="-10" y="7" width="20" height="10" rx="5" fill="#F2B5C8"/></g><text x="681" y="285" text-anchor="middle" class="bp-small">상담원</text></g><g class="sys__node"><circle cx="834" cy="228" r="30"/><g transform="translate(834 228)"><path d="M-16 -12 H14 a4 4 0 0 1 4 4 V6 a4 4 0 0 1 -4 4 H-4 L-12 16 V10 H-16 a4 4 0 0 1 -4 -4 V-8 a4 4 0 0 1 4 -4 Z" fill="#C3CC55"/><circle cx="-8" cy="-1" r="2.2" fill="#fff"/><circle cx="0" cy="-1" r="2.2" fill="#fff"/><circle cx="8" cy="-1" r="2.2" fill="#fff"/></g><text x="834" y="285" text-anchor="middle" class="bp-small">알림 문자</text></g><line x1="40" y1="320" x2="880" y2="320" class="bp-vis"/><text x="880" y="346" text-anchor="end" class="bp-tiny">가시선 — 여기 아래는 사용자에게 보이지 않음</text><g><rect x="158" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="222" y="403" text-anchor="middle" class="bp-small">홍보 기획</text></g><g><rect x="311" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="375" y="403" text-anchor="middle" class="bp-small">예약 시스템</text></g><g><rect x="464" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="528" y="403" text-anchor="middle" class="bp-small">직원 교육</text></g><g><rect x="617" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="681" y="403" text-anchor="middle" class="bp-small">상담 매뉴얼</text></g><g><rect x="770" y="374" width="128" height="44" rx="22" class="bp-chip"/><text x="834" y="403" text-anchor="middle" class="bp-small">고객 데이터</text></g></g></svg>
         <div class="compare-card is-on" data-for="service">
           <p class="compare-card__kicker">서비스 디자인</p>
           <ul>
@@ -716,7 +1169,7 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
       </div>
       <div class="lens2__col lens-view is-systemic">
         <p class="lens2__label lens2__label--sys">시스테믹 디자인의 시야</p>
-        <svg class="lens__svg" viewBox="-40 -35 980 530" id="lensSvg2" role="img" aria-label="사용자 여정과 그를 둘러싼 시스템">
+        <svg class="lens__svg" viewBox="-12 -48 924 557" id="lensSvg2" role="img" aria-label="사용자 여정과 그를 둘러싼 시스템">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -785,24 +1238,14 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
   <section class="section" id="journey">
     <div class="section__head">
       <h2>시스테믹 디자인의 7단계</h2>
-      <p class="section__desc">
-        Namahn과 shiftN이 만든 Systemic Design Toolkit의 일곱 단계입니다.
-        큰 흐름은 1에서 7로 가지만, 정해진 순서 이상인 '문법'으로 설명됩니다.
-        예를 들어 2단계에서 사람들의 이야기를 들으며 1단계의 초기 가설을 검증하고, 필요하면 경계를 다시 긋습니다.
-        단계를 눌러 대표 도구를 확인하세요.
-      </p>
+      <div class="jv__hero" id="jvHero" aria-hidden="true"></div>
+      <p class="section__desc">앞에서 본 휴스턴 고속도로에 일곱 단계를 가상으로 적용해 보며 하나씩 살펴봅니다.<br>단계 아래 작은 맵을 누르면 그 단계의 실제 도구를 크게 볼 수 있습니다.</p>
     </div>
-
-    <div class="journey">
-      <div class="journey__groups">
-        <span class="journey__group journey__group--a">시스템 이해 · 시스템 사고</span>
-        <span class="journey__group journey__group--b">개입 설계 · 디자인 사고</span>
-      </div>
-      <div class="journey__track" id="journeyTrack">
-        <svg class="journey__loop" id="journeyLoop" aria-hidden="true"></svg>
-      </div>
-      <article class="step-detail" id="stepDetail" aria-live="polite"></article>
+    <div class="jv" id="jv">
+      <div class="jv__heads" aria-hidden="true"><span>시스테믹 디자인의 7단계</span><span>휴스턴 고속도로 사례</span></div>
+      <div class="jv__line" aria-hidden="true"><i></i></div>
     </div>
+    <p class="jv__note">사례 내용은 7단계를 설명하기 위한 가상의 적용이에요. 단계와 도구: Systemic Design Toolkit (Namahn · shiftN)</p>
   </section>
 
   <!-- 04 CANVAS -->
@@ -842,6 +1285,9 @@ body.scope-dark .svc__board { fill: rgba(255,255,255,.07); }
           <li><a href="https://www.systemicdesigntoolkit.org" target="_blank" rel="noopener">Systemic Design Toolkit</a> (Namahn · shiftN)</li>
           <li><a href="https://openresearch.ocadu.ca/3255/2/VanAel_Toolkit_Slides_2019.pdf" target="_blank" rel="noopener">Van Ael et al. (2019). Toolkit hands-on session, RSD8</a></li>
           <li>Suoheimo, M., Jones, P., Lee, S.-H. &amp; Sevaldson, B. (Eds.) (2025). <i>Systemic Service Design</i>. Routledge.</li>
+          <li><a href="https://usa.streetsblog.org/2015/12/16/lobbyist-holds-up-spectacular-example-of-the-futility-of-widening-highways" target="_blank" rel="noopener">Streetsblog USA / City Observatory (2015). Lobbyist Holds Up Spectacular Example of the Futility of Widening Highways</a></li>
+          <li><a href="https://usa.streetsblog.org/2015/05/28/the-23-lane-katy-freeway-a-monument-to-texas-transportation-futility" target="_blank" rel="noopener">Streetsblog USA (2015). The 23-Lane Katy Freeway</a></li>
+          <li><a href="https://www.bloomberg.com/news/articles/2018-09-06/traffic-jam-blame-induced-demand" target="_blank" rel="noopener">CityLab (2018). CityLab University: Induced Demand</a></li>
         </ul>
       </div>
       <div class="footer__meta">
@@ -1041,62 +1487,120 @@ renderOrder(4);
 /* =========================================================
    03. Journey (7 steps)
    ========================================================= */
-const track = document.getElementById("journeyTrack");
-const loopSvg = document.getElementById("journeyLoop");
-const detail = document.getElementById("stepDetail");
+/* 세로 레이아웃: 왼쪽 휴스턴 사례(가상 적용) · 오른쪽 단계 설명 + 작은 맵 */
+const JV_CASE = [
+  "문제를 ‘막히는 도로’가 아니라 ‘도심과 교외 사이의 출퇴근’으로 넓혀 잡아요. 길뿐 아니라 집, 버스, 회사까지 함께 봐요.",
+  "교외에 사는 통근자, 주택 개발업체, 도로 당국, 버스 회사의 이야기를 들어요. 같은 길을 두고도 이야기가 서로 달라요.",
+  "들은 이야기를 이어 보면 ‘넓힌다 → 빨라진다 → 멀리 산다 → 다시 막힌다’는 고리가 보여요. 앞에서 본 바로 그 악순환이에요.",
+  "목표를 ‘차가 빨리 달리는 길’에서 ‘오래 이동하지 않아도 되는 도시’로 바꿔요.",
+  "차선 말고도 손댈 곳을 찾아요. 버스 전용차로, 회사 근처의 집, 유연근무, 출퇴근 시간 나누기 같은 방법들이에요.",
+  "하나만 고르지 않고 여러 방법을 묶어요. 시는 주거, 버스 회사는 노선, 회사는 근무 방식을 맡아요.",
+  "한 구간에서 먼저 해 보고, 출퇴근 시간을 계속 재며 넓혀 가요. 다시 막히기 시작하면 고리를 다시 들여다봐요."
+];
+function jvMini(n) {
+  const O = C.orange, B = C.blue, G = C.olive, P = C.pink, M = C.mustard, K = C.ink;
+  const car = (x, y, c, w = 14) => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="2" fill="${c}"/>`;
+  const house = (x, y, c) => `<rect x="${x}" y="${y}" width="12" height="9" rx="1" fill="${c}"/><path d="M${x - 2} ${y + 1} L${x + 6} ${y - 6} L${x + 14} ${y + 1}Z" fill="#4A4A47"/>`;
+  const bld = (x, y, h) => `<rect x="${x}" y="${y}" width="12" height="${h}" rx="1.5" fill="#CFC9B9"/>`;
+  const road = (y = 46, h = 22) => `<rect x="0" y="${y}" width="160" height="${h}" fill="#fff"/><line x1="0" x2="160" y1="${y + h / 2}" y2="${y + h / 2}" stroke="${M}" stroke-width="1"/>`;
+  const person = (x, y, c) => `<circle cx="${x}" cy="${y}" r="4" fill="#E9B58F"/><rect x="${x - 5}" y="${y + 5}" width="10" height="12" rx="4" fill="${c}"/>`;
+  const S = {
+    1: road() + bld(8, 14, 26) + bld(22, 22, 18) + house(118, 26, P) + house(136, 30, G) + car(40, 49, O) + car(70, 49, B) + car(96, 59, G) +
+       `<rect x="56" y="80" width="22" height="9" rx="3" fill="${B}"/><rect x="92" y="78" width="14" height="12" rx="1.5" fill="${M}"/>` +
+       `<ellipse cx="80" cy="54" rx="74" ry="44" fill="none" stroke="${K}" stroke-width=".8" stroke-dasharray="3 3"/>`,
+    2: road(60, 18) + car(20, 63, O) + car(60, 63, B) + car(110, 70, G) + person(40, 22, B) + person(118, 22, O) +
+       `<rect x="50" y="8" width="34" height="16" rx="8" fill="#fff"/><circle cx="60" cy="16" r="1.6" fill="${K}"/><circle cx="67" cy="16" r="1.6" fill="${K}"/><circle cx="74" cy="16" r="1.6" fill="${K}"/>` +
+       `<rect x="74" y="26" width="34" height="16" rx="8" fill="${K}"/><circle cx="84" cy="34" r="1.6" fill="#fff"/><circle cx="91" cy="34" r="1.6" fill="#fff"/><circle cx="98" cy="34" r="1.6" fill="#fff"/>`,
+    3: road(64, 18) + [10, 28, 46, 64, 82, 100, 118, 136].map((x, i) => car(x, i % 2 ? 74 : 67, [O, B, G, P][i % 4], 12)).join("") +
+       `<path d="M80 12 a24 22 0 1 1 -0.1 0" fill="none" stroke="${K}" stroke-width=".9" stroke-dasharray="3 3"/><path d="M77 9 L81.5 12 L77 15" fill="none" stroke="${K}" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>` +
+       `<circle cx="80" cy="12" r="4" fill="${O}"/><circle cx="104" cy="34" r="4" fill="${B}"/><circle cx="80" cy="56" r="4" fill="${G}"/><circle cx="56" cy="34" r="4" fill="${P}"/>`,
+    4: road(70, 18) + `<rect x="64" y="72" width="26" height="7" rx="2.5" fill="${B}"/>` + car(120, 80, O) +
+       house(18, 44, P) + house(36, 44, G) +
+       `<rect x="104" y="24" width="14" height="29" rx="1.5" fill="#CFC9B9"/><rect x="120" y="32" width="12" height="21" rx="1.5" fill="#CFC9B9"/>` +
+       `<path d="M54 48 Q 76 36 98 48" fill="none" stroke="${K}" stroke-width=".9" stroke-dasharray="3 3" stroke-linecap="round"/>` +
+       `<circle cx="76" cy="30" r="3" fill="#E9B58F"/><rect x="72.5" y="34" width="7" height="9" rx="3" fill="${O}"/>` +
+       `<circle cx="142" cy="19" r="12" fill="${K}"/><path d="M142 19 L142 9 A10 10 0 0 1 150.7 14 Z" fill="${G}"/><rect x="141" y="11" width="2" height="9" rx="1" fill="#fff"/><rect x="141" y="18" width="7" height="2" rx="1" fill="#fff" transform="rotate(25 142 19)"/><circle cx="142" cy="19" r="1.6" fill="#fff"/><rect x="139" y="4" width="6" height="3" rx="1" fill="${K}"/>`,
+    5: `<rect x="0" y="42" width="160" height="30" fill="#fff"/><rect x="0" y="42" width="160" height="9" fill="${B}" opacity=".35"/>` +
+       `<rect x="40" y="43" width="28" height="7" rx="2" fill="${B}"/>` + car(90, 55, O) + car(116, 62, G) +
+       bld(8, 10, 26) + house(26, 20, P) + house(42, 22, G) + house(70, 86, M) + bld(112, 82, 26) + bld(126, 76, 32) + bld(140, 88, 20) +
+       `<circle cx="138" cy="20" r="8" fill="${M}"/><rect x="135" y="28" width="6" height="4" rx="1" fill="#4A4A47"/>`,
+    6: road(70, 16) + car(30, 72, O) + car(96, 77, B) +
+       `<g font-family="Pretendard, sans-serif" font-size="9" font-weight="600" text-anchor="middle">` +
+       `<rect x="8" y="12" width="40" height="20" rx="10" fill="${P}"/><text x="28" y="25" fill="${K}">시</text>` +
+       `<rect x="60" y="12" width="40" height="20" rx="10" fill="${B}"/><text x="80" y="25" fill="${K}">버스</text>` +
+       `<rect x="112" y="12" width="40" height="20" rx="10" fill="${G}"/><text x="132" y="25" fill="${K}">회사</text></g>` +
+       `<path d="M28 34 L80 56 L132 34 M80 34 L80 56" fill="none" stroke="${K}" stroke-width=".9"/><circle cx="80" cy="56" r="3" fill="${K}"/>`,
+    7: road(52, 22) +
+       // 시범 구간(진하게) → 넓혀 갈 구간(옅게)
+       `<rect x="0" y="52" width="54" height="22" fill="${G}" opacity=".6"/><rect x="62" y="52" width="42" height="22" fill="${G}" opacity=".3"/><rect x="112" y="52" width="48" height="22" fill="${G}" opacity=".15"/>` +
+       `<rect x="10" y="55" width="26" height="7" rx="2.5" fill="${B}"/>` + car(30, 65, O, 12) +
+       `<path d="M56 60 l5 3 -5 3z M106 60 l5 3 -5 3z" fill="${K}"/>` +
+       // 깃발: 여기서 먼저
+       `<rect x="12" y="22" width="2" height="28" rx="1" fill="${K}"/><path d="M14 23 L30 28 L14 33 Z" fill="${O}"/>` +
+       // 출퇴근 시간 막대: 계속 재며 줄어드는지 확인
+       `<rect x="104" y="40" width="40" height="1.5" rx=".75" fill="${K}"/>` +
+       `<rect x="106" y="16" width="9" height="24" rx="2" fill="${O}"/><rect x="119" y="22" width="9" height="18" rx="2" fill="${O}" opacity=".75"/><rect x="132" y="28" width="9" height="12" rx="2" fill="${O}" opacity=".5"/>` +
+       house(60, 98, P) + house(80, 98, G) + house(132, 100, M)
+  };
+  return `<svg viewBox="0 0 160 110" role="img" aria-hidden="true" style="overflow:hidden"><rect width="160" height="110" fill="#E9E5D9"/>${S[n]}</svg>`;
+}
+const jv = document.getElementById("jv");
 
-STEPS.forEach(s => {
+STEPS.forEach((s, i) => {
+  if (s.n === 1 || s.n === 4) {
+    const g = document.createElement("p");
+    g.className = "jv__group jv__group--" + s.group;
+    g.textContent = s.n === 1 ? "시스템 이해 · 시스템 사고" : "개입 설계 · 디자인 사고";
+    jv.appendChild(g);
+  }
   const main = s.tools.find(t => t.main) || s.tools[0];
-  const btn = document.createElement("button");
-  btn.className = "step"; btn.dataset.group = s.group; btn.dataset.step = s.n;
-  btn.innerHTML = `
-    <span class="step__num">${s.n}</span>
-    <span class="step__dot"></span>
-    <span class="step__name">${s.name}</span>
-    <span class="step__en">${s.en}</span>
-    <span class="step__tool">${main.ko}</span>`;
-  btn.addEventListener("click", () => renderStep(s.n));
-  track.appendChild(btn);
-});
-
-function renderStep(n) {
-  const s = STEPS[n - 1];
-  document.querySelectorAll(".step").forEach(b => b.classList.toggle("is-active", b.dataset.step == n));
-  detail.innerHTML = `
-    <div>
-      <p class="step-detail__q">STEP 0${s.n} · ${s.en}</p>
+  const row = document.createElement("article");
+  row.className = "jv__row";
+  row.dataset.group = s.group;
+  row.innerHTML = `
+    <div class="jv__step">
+      <div class="jv__head"><span class="jv__badge">${s.n}</span><i class="jv__dash"></i></div>
+      <p class="jv__en">STEP ${s.n}<em>${s.en}</em></p>
       <h3>${s.name}</h3>
-      <p class="step-detail__question">“${s.question}”</p>
-      <p class="step-detail__desc">${s.desc}</p>
+      <p class="jv__q">“${s.question}”</p>
+      <p class="jv__desc">${s.desc}</p>
+      <button type="button" class="jv__map" data-thumb="${main.thumb}" title="${main.en} 크게 보기">
+        ${THUMBS[main.thumb]()}<span>${main.ko}<em>${main.en}</em></span>
+      </button>
     </div>
-    <div class="tools">
-      ${s.tools.map(t => `
-        <div class="tool ${t.main ? "tool--main" : ""}">
-          ${THUMBS[t.thumb]()}
-          <div><p class="tool__name">${t.ko}</p><p class="tool__en">${t.en}</p></div>
-          <p class="tool__desc">${t.d}</p>
-        </div>`).join("")}
+    <div class="jv__case">
+      <div class="jv__head jv__head--through"><i class="jv__dash"></i></div>
+      <div class="jv__card">
+        <div class="jv__mini">${jvMini(s.n)}</div>
+        <p class="jv__ct">${JV_CASE[i]}</p>
+      </div>
     </div>`;
+  jv.appendChild(row);
+});
+setTimeout(() => jv.querySelectorAll(".jv__map").forEach(b => { if (!POSTERS[b.dataset.thumb]) { b.classList.add("is-static"); b.removeAttribute("title"); } }), 0);
+jv.addEventListener("click", e => {
+  const b = e.target.closest(".jv__map"); if (!b) return;
+  if (POSTERS[b.dataset.thumb]) openPoster(b.dataset.thumb);
+});
+/* 가운데 기준선: 스크롤에 따라 채워짐 */
+const jvFill = jv.querySelector(".jv__line i");
+function jvLine() {
+  const r = jv.getBoundingClientRect(), mid = innerHeight * 0.55;
+  const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+  jvFill.style.height = (p * 100).toFixed(2) + "%";
+  jv.querySelectorAll(".jv__row").forEach(row => {
+    const n = row.querySelector(".jv__step .jv__head").getBoundingClientRect();
+    row.classList.toggle("is-reached", n.top + n.height / 2 < mid);
+  });
 }
-renderStep(1);
-
-/* 2 → 1 되돌아가는 화살표 */
-function drawLoop() {
-  const steps = track.querySelectorAll(".step");
-  if (steps.length < 2 || getComputedStyle(loopSvg).display === "none") return;
-  const tr = track.getBoundingClientRect();
-  const a = steps[0].getBoundingClientRect(), b = steps[1].getBoundingClientRect();
-  const x1 = b.left + b.width / 2 - tr.left, x2 = a.left + a.width / 2 - tr.left;
-  const mid = (x1 + x2) / 2;
-  loopSvg.innerHTML = `
-    <defs><marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M1 1L9 5L1 9" fill="none" stroke="${C.ink}" stroke-width="1.6"/></marker></defs>
-    <path d="M${x1} 60 C ${x1} 18, ${x2} 18, ${x2} 58" marker-end="url(#la)"/>
-    <text x="${mid}" y="12" text-anchor="middle">가설 검증 → 경계 다시 긋기</text>`;
+addEventListener("scroll", jvLine, { passive: true });
+addEventListener("resize", jvLine);
+jvLine();
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  jv.classList.add("jv--anim");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+  jv.querySelectorAll(".jv__row").forEach(r => io.observe(r));
 }
-window.addEventListener("resize", drawLoop);
-window.addEventListener("load", drawLoop);
-drawLoop();
 
 /* =========================================================
    04. Canvas gallery — 단계별 모든 도구, 툴킷 웹사이트로 연결
@@ -1137,12 +1641,18 @@ function onScroll() {
   const r = scopeDiagram.getBoundingClientRect();
   // 영역 다이어그램이 보이기 시작할 때부터 7단계 섹션이 화면 절반에 올 때까지 어둡게
   const jr = document.getElementById("journey").getBoundingClientRect();
+  const rr = document.getElementById("road").getBoundingClientRect();
+  // 케이티 고속도로 사례: 섹션이 화면 대부분을 차지하는 동안 어둡게
+  const roadDark = rr.top < vh * 0.25 && rr.bottom > vh * 0.6;
   const dark = r.top < vh * 0.9 && jr.top > vh * 0.5;
+  document.body.classList.toggle("road-green", roadDark && !dark);
   document.body.classList.toggle("scope-dark", dark);
   if (!reduceMotion) {
     // 상자 윗변이 화면 아래에 있을 때 1.7배 → 상자 전체가 화면에 들어오면 1배
     const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + 40)));
-    watcher.style.transform = `scale(${1 + 0.7 * (1 - p)})`;
+    // 위쪽 설명 문장과 겹치지 않도록 최대 배율 제한 (설명과 16px 이상 띄움)
+    const room = 40, sMax = 1 + room / Math.max(1, watcher.offsetHeight || watcher.getBoundingClientRect().height);
+    watcher.style.transform = `scale(${Math.min(1 + 0.7 * (1 - p), sMax)})`;
   }
 }
 window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -1236,7 +1746,7 @@ if (heroNav) {
 /* =========================================================
    History — 두 흐름이 만나는 타임라인 (스크롤로 그려짐)
    ========================================================= */
-const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일반 시스템 이론", "desc": "생물학자 Ludwig von Bertalanffy가 일반 시스템 이론을 제시하며, 학문의 경계를 넘나드는 시스템 연구의 토대를 놓았습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null}, {"x": 340, "lane": "sys", "year": "1948", "title": "사이버네틱스", "desc": "Norbert Wiener의 사이버네틱스가 시스템의 출력이 다시 다음 행동에 영향을 주는 ‘피드백 루프’ 개념을 소개했습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null}, {"x": 420, "lane": "des", "year": "1960~70년대", "title": "디자인 방법론 운동", "desc": "디자인을 체계적인 과정으로 다루려는 디자인 방법론 운동 속에서, 디자인에 시스템 사고가 들어오기 시작했습니다.", "src": "Wikipedia, Systemic design", "link": null}, {"x": 520, "lane": "des", "year": "1973", "title": "사악한 문제", "desc": "Horst Rittel과 Melvin Webber는 사회 정책의 문제가 명확히 정의되지도, 과학적 방법으로 한 번에 풀리지도 않는 ‘사악한 문제(wicked problems)’라고 주장했습니다. Rittel은 1967년 세미나에서 이 개념을 처음 발표했습니다.", "src": "Rittel & Webber (1973), Policy Sciences 4", "link": null}, {"x": 630, "lane": "des", "year": "1992", "title": "디자인의 네 영역", "desc": "Richard Buchanan이 디자인이 일어나는 영역을 기호, 사물, 행위, 시스템·환경의 네 가지로 넓혀 정리했습니다.", "src": "Buchanan (1992), Design Issues 8(2)", "link": ["#scope", "네 영역 자세히 보기 ↓"]}, {"x": 800, "lane": "sd", "year": "2012", "title": "두 흐름이 만나다", "desc": "오슬로 건축디자인대학(AHO)에서 Birger Sevaldson이 첫 RSD(Relating Systems Thinking and Design) 심포지엄을 열었습니다. 이후 AHO와 OCAD 대학이 시스테믹 디자인 연구 네트워크를 함께 꾸렸습니다.", "src": "Wikipedia, Systemic Design Association", "link": null}, {"x": 920, "lane": "sd", "year": "2018", "title": "학회와 툴킷", "desc": "토리노에서 열린 RSD7에서 시스테믹 디자인 학회(SDA)가 공식 출범했고, 같은 행사에서 Systemic Design Toolkit도 공개됐습니다.", "src": "Wikipedia, Systemic Design Association · systemicdesigntoolkit.org", "link": ["#canvas", "툴키트 보기 ↓"]}, {"x": 1030, "lane": "sd", "year": "2021", "title": "더블 다이아몬드 개정", "desc": "영국 Design Council이 시스테믹 디자인 접근을 받아들여, 널리 쓰이는 더블 다이아몬드 모델을 개정했습니다.", "src": "Wikipedia, Systemic design · Design Council", "link": null}, {"x": 1130, "lane": "sd", "year": "2022", "title": "학술지 Contexts", "desc": "시스테믹 디자인 학회가 이 분야 최초의 전문 학술지 Contexts를 창간했습니다.", "src": "Wikipedia, Systemic Design Association", "link": null}];
+const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일반 시스템 이론", "desc": "Ludwig von Bertalanffy가 분야를 넘나드는 시스템 연구의 토대를 놓았습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><rect x=\"138\" y=\"168\" width=\"60\" height=\"9\" rx=\"3\" fill=\"#141414\"/><rect x=\"150\" y=\"120\" width=\"10\" height=\"50\" fill=\"#141414\"/><rect x=\"144\" y=\"102\" width=\"16\" height=\"34\" rx=\"4\" fill=\"#5FA8EA\" transform=\"rotate(-25 152 119)\"/><rect x=\"160\" y=\"146\" width=\"30\" height=\"6\" fill=\"#F5A623\"/><g class=\"hp-fig \"><path d=\"M79.0 176.6 L95.7 176.6 Q100.1 176.6 98.8 173.5 Q96.3 170.4 87.0 169.8 L79.0 169.8 Q77.7 169.8 77.7 171.7 L77.7 176.6 Z\" fill=\"#141414\"/><rect x=\"77.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"85.8,126.4 85.8,151.2 85.2,171.0\" fill=\"none\" stroke=\"#1C284C\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"85.8\" cy=\"126.4\" r=\"5.9\" fill=\"#1C284C\"/><path d=\"M92.6 176.6 L109.4 176.6 Q113.7 176.6 112.5 173.5 Q110.0 170.4 100.7 169.8 L92.6 169.8 Q91.4 169.8 91.4 171.7 L91.4 176.6 Z\" fill=\"#141414\"/><rect x=\"91.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"98.2,126.4 98.2,151.2 98.8,171.0\" fill=\"none\" stroke=\"#22305A\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"98.2\" cy=\"126.4\" r=\"5.9\" fill=\"#22305A\"/><g transform=\"rotate(14 92 126.4)\"><g class=\"hp-upper\" style=\"transform-origin:92.0px 126.4px\"><polyline points=\"82.1,92.9 99.3,102.8 116.1,110.7\" fill=\"none\" stroke=\"#246F58\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"116.1\" cy=\"110.7\" r=\"4.7\" fill=\"#F2C1A8\"/><rect x=\"89.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#F2C1A8\"/><path d=\"M75.88 132.6 L76.5 94.16 Q76.5 86.72 84.56 86.72 H99.44 Q107.5 86.72 107.5 94.16 L108.12 132.6 Z\" fill=\"#2E8B6E\"/><g class=\"hp-head\" style=\"transform-origin:92.0px 83.0px\"><circle cx=\"93.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"96.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#F2C1A8\"/><clipPath id=\"h701\"><ellipse cx=\"96.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h701)\" d=\"M84.1384 75.4608 Q93.0664 66.136 107.9464 70.0048 V58.2 H84.1384 Z\" fill=\"#141414\"/><circle cx=\"99.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:100.7px 92.9px\"><polyline points=\"100.7,92.9 119.3,99.7 137.6,102.9\" fill=\"none\" stroke=\"#297D63\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"137.6\" cy=\"102.9\" r=\"4.7\" fill=\"#F2C1A8\"/></g></g></g></g><g class=\"il-pop\"><circle cx=\"190\" cy=\"40\" r=\"28\" fill=\"#fff\"/><line x1=\"176\" y1=\"32\" x2=\"198\" y2=\"28\" stroke=\"#141414\" stroke-width=\"2\"/><line x1=\"198\" y1=\"28\" x2=\"204\" y2=\"50\" stroke=\"#141414\" stroke-width=\"2\"/><line x1=\"176\" y1=\"32\" x2=\"184\" y2=\"54\" stroke=\"#141414\" stroke-width=\"2\"/><line x1=\"184\" y1=\"54\" x2=\"204\" y2=\"50\" stroke=\"#141414\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"32\" r=\"5.5\" fill=\"#5FA8EA\"/><circle cx=\"198\" cy=\"28\" r=\"5.5\" fill=\"#C3CC55\"/><circle cx=\"204\" cy=\"50\" r=\"5.5\" fill=\"#FF6528\"/><circle cx=\"184\" cy=\"54\" r=\"5.5\" fill=\"#F2B5C8\"/><circle cx=\"166\" cy=\"70\" r=\"5\" fill=\"#fff\"/><circle cx=\"158\" cy=\"82\" r=\"3\" fill=\"#fff\"/></g></svg>"}, {"x": 340, "lane": "sys", "year": "1948", "title": "사이버네틱스", "desc": "Norbert Wiener가 출력이 다시 다음 행동에 영향을 주는 ‘피드백 루프’ 개념을 소개했습니다.", "src": "QUT, SystemCraft: A Brief History of Systems Thinking", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><g class=\"il-spin\" style=\"transform-origin:168px 76px\"><path d=\"M206 76 A38 38 0 1 1 194 48\" fill=\"none\" stroke=\"#5FA8EA\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M184 34 L210 40 L196 60 Z\" fill=\"#5FA8EA\"/></g><g class=\"hp-fig \"><path d=\"M71.0 176.6 L87.7 176.6 Q92.1 176.6 90.8 173.5 Q88.3 170.4 79.0 169.8 L71.0 169.8 Q69.7 169.8 69.7 171.7 L69.7 176.6 Z\" fill=\"#141414\"/><rect x=\"69.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"77.8,126.4 77.8,151.2 77.2,171.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"77.8\" cy=\"126.4\" r=\"5.9\" fill=\"#111111\"/><path d=\"M84.6 176.6 L101.4 176.6 Q105.7 176.6 104.5 173.5 Q102.0 170.4 92.7 169.8 L84.6 169.8 Q83.4 169.8 83.4 171.7 L83.4 176.6 Z\" fill=\"#141414\"/><rect x=\"83.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"90.2,126.4 90.2,151.2 90.8,171.0\" fill=\"none\" stroke=\"#141414\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"90.2\" cy=\"126.4\" r=\"5.9\" fill=\"#141414\"/><g class=\"hp-upper\" style=\"transform-origin:84.0px 126.4px\"><polyline points=\"74.1,92.9 70.6,112.5 69.0,131.0\" fill=\"none\" stroke=\"#C4841C\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"69.0\" cy=\"131.0\" r=\"4.7\" fill=\"#8D5B43\"/><rect x=\"81.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#8D5B43\"/><path d=\"M67.88 132.6 L68.5 94.16 Q68.5 86.72 76.56 86.72 H91.44 Q99.5 86.72 99.5 94.16 L100.12 132.6 Z\" fill=\"#F5A623\"/><g class=\"hp-head\" style=\"transform-origin:84.0px 83.0px\"><circle cx=\"85.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><circle cx=\"75.34479999999999\" cy=\"73.08\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"76.67382799445836\" cy=\"68.368\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"80.30479999999999\" cy=\"64.91857659473546\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"85.2648\" cy=\"63.656\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"90.22479999999999\" cy=\"64.91857659473546\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"93.85577200554162\" cy=\"68.368\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"95.1848\" cy=\"73.08\" r=\"3.968\" fill=\"#141414\"/><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#8D5B43\"/><clipPath id=\"h702\"><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h702)\" d=\"M76.1384 75.4608 Q85.0664 66.136 99.9464 70.0048 V58.2 H76.1384 Z\" fill=\"#141414\"/><circle cx=\"91.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:92.7px 92.9px\"><polyline points=\"92.7,92.9 108.9,81.5 122.1,68.4\" fill=\"none\" stroke=\"#DC951F\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"122.1\" cy=\"68.4\" r=\"4.7\" fill=\"#8D5B43\"/></g></g></g></svg>"}, {"x": 370, "lane": "des", "year": "1960~70년대", "title": "디자인 방법론 운동", "desc": "디자인을 체계적인 과정으로 보려는 움직임 속에서, 시스템 사고가 디자인에 들어오기 시작했습니다.", "src": "Wikipedia, Systemic design", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><line x1=\"170\" y1=\"176\" x2=\"170\" y2=\"116\" stroke=\"#6B3A2A\" stroke-width=\"6\"/><line x1=\"146\" y1=\"176\" x2=\"170\" y2=\"136\" stroke=\"#6B3A2A\" stroke-width=\"5\"/><g transform=\"rotate(-12 175 86)\"><rect x=\"128\" y=\"48\" width=\"96\" height=\"72\" fill=\"#fff\"/><rect x=\"138\" y=\"58\" width=\"22\" height=\"14\" fill=\"#FF6528\"/><rect x=\"176\" y=\"58\" width=\"22\" height=\"14\" fill=\"#5FA8EA\"/><rect x=\"157\" y=\"88\" width=\"22\" height=\"14\" fill=\"#C3CC55\"/><path d=\"M160 65 H176 M149 72 L168 88 M187 72 L168 88\" stroke=\"#141414\" stroke-width=\"2\" fill=\"none\"/></g><g class=\"hp-fig \"><path d=\"M71.0 176.6 L87.7 176.6 Q92.1 176.6 90.8 173.5 Q88.3 170.4 79.0 169.8 L71.0 169.8 Q69.7 169.8 69.7 171.7 L69.7 176.6 Z\" fill=\"#141414\"/><rect x=\"69.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"77.8,126.4 77.8,151.2 77.2,171.0\" fill=\"none\" stroke=\"#27765D\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"77.8\" cy=\"126.4\" r=\"5.9\" fill=\"#27765D\"/><path d=\"M84.6 176.6 L101.4 176.6 Q105.7 176.6 104.5 173.5 Q102.0 170.4 92.7 169.8 L84.6 169.8 Q83.4 169.8 83.4 171.7 L83.4 176.6 Z\" fill=\"#141414\"/><rect x=\"83.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"90.2,126.4 90.2,151.2 90.8,171.0\" fill=\"none\" stroke=\"#2E8B6E\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"90.2\" cy=\"126.4\" r=\"5.9\" fill=\"#2E8B6E\"/><g class=\"hp-upper\" style=\"transform-origin:84.0px 126.4px\"><polyline points=\"74.1,92.9 70.6,112.5 69.0,131.0\" fill=\"none\" stroke=\"#C190A0\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"69.0\" cy=\"131.0\" r=\"4.7\" fill=\"#F6D3BD\"/><rect x=\"81.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#F6D3BD\"/><path d=\"M67.88 132.6 L68.5 94.16 Q68.5 86.72 76.56 86.72 H91.44 Q99.5 86.72 99.5 94.16 L100.12 132.6 Z\" fill=\"#F2B5C8\"/><g class=\"hp-head\" style=\"transform-origin:84.0px 83.0px\"><circle cx=\"85.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#6B3A2A\"/><circle cx=\"80.9\" cy=\"63.16\" r=\"5.1584\" fill=\"#6B3A2A\"/><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#F6D3BD\"/><clipPath id=\"h703\"><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h703)\" d=\"M76.1384 75.4608 Q85.0664 66.136 99.9464 70.0048 V58.2 H76.1384 Z\" fill=\"#6B3A2A\"/><circle cx=\"91.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:92.7px 92.9px\"><polyline points=\"92.7,92.9 110.7,84.5 125.9,73.9\" fill=\"none\" stroke=\"#D9A2B4\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"123.3973745185824\" y=\"57.866731970935064\" width=\"5\" height=\"20\" fill=\"#F5A623\" transform=\"rotate(40 125.8973745185824 73.86673197093506)\"/><circle cx=\"125.9\" cy=\"73.9\" r=\"4.7\" fill=\"#F6D3BD\"/></g></g></g></svg>"}, {"x": 500, "lane": "des", "year": "1973", "title": "사악한 문제(wicked problems)", "desc": "Rittel과 Webber는 사회 문제가 명확히 정의되지도, 한 번에 풀리지도 않는 문제라고 보았습니다.", "src": "Rittel & Webber (1973), Policy Sciences 4", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><g class=\"hp-fig \"><path d=\"M79.0 176.6 L95.7 176.6 Q100.1 176.6 98.8 173.5 Q96.3 170.4 87.0 169.8 L79.0 169.8 Q77.7 169.8 77.7 171.7 L77.7 176.6 Z\" fill=\"#141414\"/><rect x=\"77.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"85.8,126.4 85.8,151.2 85.2,171.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"85.8\" cy=\"126.4\" r=\"5.9\" fill=\"#111111\"/><path d=\"M92.6 176.6 L109.4 176.6 Q113.7 176.6 112.5 173.5 Q110.0 170.4 100.7 169.8 L92.6 169.8 Q91.4 169.8 91.4 171.7 L91.4 176.6 Z\" fill=\"#141414\"/><rect x=\"91.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"98.2,126.4 98.2,151.2 98.8,171.0\" fill=\"none\" stroke=\"#141414\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"98.2\" cy=\"126.4\" r=\"5.9\" fill=\"#141414\"/><g class=\"hp-upper\" style=\"transform-origin:92.0px 126.4px\"><polyline points=\"82.1,92.9 100.7,99.7 119.3,98.1\" fill=\"none\" stroke=\"#4C86BB\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"119.3\" cy=\"98.1\" r=\"4.7\" fill=\"#D89A78\"/><rect x=\"89.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#D89A78\"/><path d=\"M75.88 132.6 L76.5 94.16 Q76.5 86.72 84.56 86.72 H99.44 Q107.5 86.72 107.5 94.16 L108.12 132.6 Z\" fill=\"#5FA8EA\"/><g class=\"hp-head\" style=\"transform-origin:92.0px 83.0px\"><circle cx=\"93.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"96.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#D89A78\"/><clipPath id=\"h704\"><ellipse cx=\"96.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h704)\" d=\"M84.1384 75.4608 Q93.0664 66.136 107.9464 70.0048 V58.2 H84.1384 Z\" fill=\"#141414\"/><circle cx=\"99.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:100.7px 92.9px\"><polyline points=\"100.7,92.9 119.8,98.1 138.2,94.8\" fill=\"none\" stroke=\"#5597D2\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"il-wobble\" style=\"transform-origin:156.1613925996022px 88.82511375022911px\"><circle cx=\"156.1613925996022\" cy=\"88.82511375022911\" r=\"20\" fill=\"#FF6528\"/><path d=\"M140.1613925996022 82.82511375022911 C152.1613925996022 66.82511375022911 174.1613925996022 86.82511375022911 160.1613925996022 96.82511375022911 S138.1613925996022 92.82511375022911 150.1613925996022 76.82511375022911 S176.1613925996022 74.82511375022911 170.1613925996022 100.82511375022911\" fill=\"none\" stroke=\"#C9461B\" stroke-width=\"2.4\"/></g><path d=\"M174.1613925996022 98.82511375022911 C196.1613925996022 118.82511375022911 186.1613925996022 148.8251137502291 216.1613925996022 172\" fill=\"none\" stroke=\"#FF6528\" stroke-width=\"2.4\"/><circle cx=\"138.2\" cy=\"94.8\" r=\"4.7\" fill=\"#D89A78\"/></g></g></g><text x=\"70\" y=\"44\" font-family=\"sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#FF6528\" class=\"il-pop\">?</text></svg>"}, {"x": 630, "lane": "des", "year": "1992", "title": "디자인의 네 영역", "desc": "Richard Buchanan이 디자인의 대상을 기호, 사물, 행위, 시스템·환경으로 넓혀 정리했습니다.", "src": "Buchanan (1992), Design Issues 8(2)", "link": ["#scope", "네 영역 자세히 보기 ↓"], "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><rect x=\"138\" y=\"92\" width=\"84\" height=\"84\" fill=\"#C3CC55\"/><rect x=\"138\" y=\"112\" width=\"64\" height=\"64\" fill=\"#5FA8EA\"/><rect x=\"138\" y=\"132\" width=\"44\" height=\"44\" fill=\"#FF6528\"/><rect x=\"138\" y=\"152\" width=\"24\" height=\"24\" fill=\"#F2B5C8\"/><g class=\"hp-fig \"><path d=\"M71.0 176.6 L87.7 176.6 Q92.1 176.6 90.8 173.5 Q88.3 170.4 79.0 169.8 L71.0 169.8 Q69.7 169.8 69.7 171.7 L69.7 176.6 Z\" fill=\"#141414\"/><rect x=\"69.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"77.8,126.4 77.8,151.2 77.2,171.0\" fill=\"none\" stroke=\"#1C284C\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"77.8\" cy=\"126.4\" r=\"5.9\" fill=\"#1C284C\"/><path d=\"M84.6 176.6 L101.4 176.6 Q105.7 176.6 104.5 173.5 Q102.0 170.4 92.7 169.8 L84.6 169.8 Q83.4 169.8 83.4 171.7 L83.4 176.6 Z\" fill=\"#141414\"/><rect x=\"83.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"90.2,126.4 90.2,151.2 90.8,171.0\" fill=\"none\" stroke=\"#22305A\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"90.2\" cy=\"126.4\" r=\"5.9\" fill=\"#22305A\"/><g class=\"hp-upper\" style=\"transform-origin:84.0px 126.4px\"><polyline points=\"74.1,92.9 70.6,112.5 69.0,131.0\" fill=\"none\" stroke=\"#CC5020\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"69.0\" cy=\"131.0\" r=\"4.7\" fill=\"#F2C1A8\"/><rect x=\"81.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#F2C1A8\"/><path d=\"M67.88 132.6 L68.5 94.16 Q68.5 86.72 76.56 86.72 H91.44 Q99.5 86.72 99.5 94.16 L100.12 132.6 Z\" fill=\"#FF6528\"/><g class=\"hp-head\" style=\"transform-origin:84.0px 83.0px\"><path d=\"M86.356 67.128 L74.7496 71.096 L73.2616 93.912 Q80.55279999999999 97.384 85.86 92.92 Z\" fill=\"#141414\"/><circle cx=\"85.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#F2C1A8\"/><clipPath id=\"h705\"><ellipse cx=\"88.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h705)\" d=\"M76.1384 75.4608 Q85.0664 66.136 99.9464 70.0048 V58.2 H76.1384 Z\" fill=\"#141414\"/><circle cx=\"91.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:92.7px 92.9px\"><polyline points=\"92.7,92.9 109.9,83.0 119.2,66.9\" fill=\"none\" stroke=\"#E55A24\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect class=\"il-pop\" x=\"121.16194401108326\" y=\"46.891927489609444\" width=\"18\" height=\"18\" fill=\"#F5A623\"/><circle cx=\"119.2\" cy=\"66.9\" r=\"4.7\" fill=\"#F2C1A8\"/></g></g></g></svg>"}, {"x": 800, "lane": "sd", "year": "2012", "title": "두 흐름의 만남", "desc": "오슬로에서 첫 RSD 심포지엄이 열리며, 시스템 사고와 디자인을 잇는 국제적인 논의가 시작됐습니다.", "src": "Wikipedia, Systemic Design Association", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><rect x=\"88\" y=\"128\" width=\"64\" height=\"8\" fill=\"#6B3A2A\"/><rect x=\"96\" y=\"136\" width=\"5\" height=\"40\" fill=\"#6B3A2A\"/><rect x=\"139\" y=\"136\" width=\"5\" height=\"40\" fill=\"#6B3A2A\"/><rect x=\"92\" y=\"120\" width=\"56\" height=\"9\" fill=\"#fff\"/><line x1=\"102\" y1=\"124\" x2=\"138\" y2=\"124\" stroke=\"#C3CC55\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"124\" r=\"3.5\" fill=\"#5FA8EA\"/><circle cx=\"138\" cy=\"124\" r=\"3.5\" fill=\"#FF6528\"/><circle cx=\"120\" cy=\"124\" r=\"3.5\" fill=\"#C3CC55\"/><g class=\"hp-fig \"><path d=\"M43.0 176.6 L59.7 176.6 Q64.1 176.6 62.8 173.5 Q60.3 170.4 51.0 169.8 L43.0 169.8 Q41.7 169.8 41.7 171.7 L41.7 176.6 Z\" fill=\"#141414\"/><rect x=\"41.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"49.8,126.4 49.8,151.2 49.2,171.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"49.8\" cy=\"126.4\" r=\"5.9\" fill=\"#111111\"/><path d=\"M56.6 176.6 L73.4 176.6 Q77.7 176.6 76.5 173.5 Q74.0 170.4 64.7 169.8 L56.6 169.8 Q55.4 169.8 55.4 171.7 L55.4 176.6 Z\" fill=\"#141414\"/><rect x=\"55.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"62.2,126.4 62.2,151.2 62.8,171.0\" fill=\"none\" stroke=\"#141414\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"62.2\" cy=\"126.4\" r=\"5.9\" fill=\"#141414\"/><g class=\"hp-upper\" style=\"transform-origin:56.0px 126.4px\"><polyline points=\"46.1,92.9 42.6,112.5 41.0,131.0\" fill=\"none\" stroke=\"#4C86BB\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"41.0\" cy=\"131.0\" r=\"4.7\" fill=\"#8D5B43\"/><rect x=\"53.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#8D5B43\"/><path d=\"M39.879999999999995 132.6 L40.5 94.16 Q40.5 86.72 48.56 86.72 H63.44 Q71.5 86.72 71.5 94.16 L72.12 132.6 Z\" fill=\"#5FA8EA\"/><g class=\"hp-head\" style=\"transform-origin:56.0px 83.0px\"><circle cx=\"57.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"60.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#8D5B43\"/><clipPath id=\"h706\"><ellipse cx=\"60.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h706)\" d=\"M48.138400000000004 75.4608 Q57.0664 66.136 71.9464 70.0048 V58.2 H48.138400000000004 Z\" fill=\"#141414\"/><circle cx=\"63.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:64.7px 92.9px\"><polyline points=\"64.7,92.9 82.7,101.3 101.2,102.9\" fill=\"none\" stroke=\"#5597D2\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"101.2\" cy=\"102.9\" r=\"4.7\" fill=\"#8D5B43\"/></g></g></g><g class=\"hp-fig \"><path d=\"M197.0 176.6 L180.3 176.6 Q175.9 176.6 177.2 173.5 Q179.7 170.4 189.0 169.8 L197.0 169.8 Q198.3 169.8 198.3 171.7 L198.3 176.6 Z\" fill=\"#141414\"/><rect x=\"179.0\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"190.2,126.4 190.2,151.2 190.8,171.0\" fill=\"none\" stroke=\"#27765D\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"190.2\" cy=\"126.4\" r=\"5.9\" fill=\"#27765D\"/><path d=\"M183.4 176.6 L166.6 176.6 Q162.3 176.6 163.5 173.5 Q166.0 170.4 175.3 169.8 L183.4 169.8 Q184.6 169.8 184.6 171.7 L184.6 176.6 Z\" fill=\"#141414\"/><rect x=\"165.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"177.8,126.4 177.8,151.2 177.2,171.0\" fill=\"none\" stroke=\"#2E8B6E\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"177.8\" cy=\"126.4\" r=\"5.9\" fill=\"#2E8B6E\"/><g class=\"hp-upper\" style=\"transform-origin:184.0px 126.4px\"><polyline points=\"193.9,92.9 190.5,112.5 188.9,131.0\" fill=\"none\" stroke=\"#CC5020\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"188.9\" cy=\"131.0\" r=\"4.7\" fill=\"#F6D3BD\"/><rect x=\"179.04\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#F6D3BD\"/><path d=\"M167.88 132.6 L168.5 94.16 Q168.5 86.72 176.56 86.72 H191.44 Q199.5 86.72 199.5 94.16 L200.12 132.6 Z\" fill=\"#FF6528\"/><g class=\"hp-head\" style=\"transform-origin:184.0px 83.0px\"><circle cx=\"182.93359999999998\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#6B3A2A\"/><circle cx=\"187.1\" cy=\"63.16\" r=\"5.1584\" fill=\"#6B3A2A\"/><ellipse cx=\"179.95759999999999\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#F6D3BD\"/><clipPath id=\"h707\"><ellipse cx=\"179.95759999999999\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h707)\" d=\"M168.0536 75.4608 Q176.9816 66.136 191.86159999999998 70.0048 V58.2 H168.0536 Z\" fill=\"#6B3A2A\"/><circle cx=\"176.4\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:175.3px 92.9px\"><polyline points=\"175.3,92.9 157.3,101.3 138.8,102.9\" fill=\"none\" stroke=\"#E55A24\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"138.8\" cy=\"102.9\" r=\"4.7\" fill=\"#F6D3BD\"/></g></g></g><g class=\"il-pop\"><circle cx=\"120\" cy=\"34\" r=\"16\" fill=\"#C3CC55\"/><circle cx=\"108\" cy=\"34\" r=\"16\" fill=\"#5FA8EA\" opacity=\".85\"/><circle cx=\"132\" cy=\"34\" r=\"16\" fill=\"#FF6528\" opacity=\".85\"/><path d=\"M120 22 a16 16 0 0 1 0 24 a16 16 0 0 1 0 -24\" fill=\"#C3CC55\"/></g></svg>"}, {"x": 920, "lane": "sd", "year": "2018", "title": "학회와 툴킷", "desc": "RSD7에서 시스테믹 디자인 학회(SDA)가 출범하고, Systemic Design Toolkit이 공개됐습니다.", "src": "Wikipedia, Systemic Design Association · systemicdesigntoolkit.org", "link": ["#canvas", "툴키트 보기 ↓"], "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><g class=\"hp-fig \"><path d=\"M77.0 176.6 L93.7 176.6 Q98.1 176.6 96.8 173.5 Q94.3 170.4 85.0 169.8 L77.0 169.8 Q75.7 169.8 75.7 171.7 L75.7 176.6 Z\" fill=\"#141414\"/><rect x=\"75.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"83.8,126.4 83.8,151.2 83.2,171.0\" fill=\"none\" stroke=\"#1C284C\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"83.8\" cy=\"126.4\" r=\"5.9\" fill=\"#1C284C\"/><path d=\"M90.6 176.6 L107.4 176.6 Q111.7 176.6 110.5 173.5 Q108.0 170.4 98.7 169.8 L90.6 169.8 Q89.4 169.8 89.4 171.7 L89.4 176.6 Z\" fill=\"#141414\"/><rect x=\"89.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"96.2,126.4 96.2,151.2 96.8,171.0\" fill=\"none\" stroke=\"#22305A\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"96.2\" cy=\"126.4\" r=\"5.9\" fill=\"#22305A\"/><g class=\"hp-upper\" style=\"transform-origin:90.0px 126.4px\"><polyline points=\"80.1,92.9 76.6,112.5 75.0,131.0\" fill=\"none\" stroke=\"#9CA344\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"131.0\" r=\"4.7\" fill=\"#D89A78\"/><rect x=\"87.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#D89A78\"/><path d=\"M73.88 132.6 L74.5 94.16 Q74.5 86.72 82.56 86.72 H97.44 Q105.5 86.72 105.5 94.16 L106.12 132.6 Z\" fill=\"#C3CC55\"/><g class=\"hp-head\" style=\"transform-origin:90.0px 83.0px\"><circle cx=\"91.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><circle cx=\"81.34479999999999\" cy=\"73.08\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"82.67382799445836\" cy=\"68.368\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"86.30479999999999\" cy=\"64.91857659473546\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"91.2648\" cy=\"63.656\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"96.22479999999999\" cy=\"64.91857659473546\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"99.85577200554162\" cy=\"68.368\" r=\"3.968\" fill=\"#141414\"/><circle cx=\"101.1848\" cy=\"73.08\" r=\"3.968\" fill=\"#141414\"/><ellipse cx=\"94.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#D89A78\"/><clipPath id=\"h708\"><ellipse cx=\"94.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h708)\" d=\"M82.1384 75.4608 Q91.0664 66.136 105.9464 70.0048 V58.2 H82.1384 Z\" fill=\"#141414\"/><circle cx=\"97.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:98.7px 92.9px\"><polyline points=\"98.7,92.9 113.9,80.2 120.2,62.7\" fill=\"none\" stroke=\"#AFB74C\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"il-pop\"><rect x=\"114.23989641733797\" y=\"-7.311188922798834\" width=\"58\" height=\"76\" fill=\"#fff\"/><rect x=\"121.23989641733797\" y=\"-0.31118892279883426\" width=\"20\" height=\"18\" fill=\"#C3CC55\"/><rect x=\"145.23989641733797\" y=\"-0.31118892279883426\" width=\"20\" height=\"18\" fill=\"#5FA8EA\"/><rect x=\"121.23989641733797\" y=\"21.688811077201166\" width=\"20\" height=\"18\" fill=\"#FF6528\"/><rect x=\"145.23989641733797\" y=\"21.688811077201166\" width=\"20\" height=\"18\" fill=\"#F2B5C8\"/><rect x=\"121.23989641733797\" y=\"43.688811077201166\" width=\"20\" height=\"18\" fill=\"#F5A623\"/><rect x=\"145.23989641733797\" y=\"43.688811077201166\" width=\"20\" height=\"18\" fill=\"#C3CC55\"/></g><circle cx=\"120.2\" cy=\"62.7\" r=\"4.7\" fill=\"#D89A78\"/></g></g></g></svg>"}, {"x": 1030, "lane": "sd", "year": "2021", "title": "더블 다이아몬드 개정", "desc": "영국 Design Council이 시스테믹 디자인 접근을 받아들여 더블 다이아몬드 모델을 개정했습니다.", "src": "Wikipedia, Systemic design · Design Council", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><path d=\"M126 92 L156 62 L186 92 L156 122 Z\" fill=\"#5FA8EA\"/><path d=\"M178 92 L206 64 L234 92 L206 120 Z\" fill=\"#FF6528\" opacity=\".9\"/><path d=\"M126 92 Q150 140 186 92 Q206 140 234 92\" fill=\"none\" stroke=\"#C3CC55\" stroke-width=\"4\" stroke-dasharray=\"5 5\" class=\"il-dash\"/><g class=\"hp-fig \"><path d=\"M67.0 176.6 L83.7 176.6 Q88.1 176.6 86.8 173.5 Q84.3 170.4 75.0 169.8 L67.0 169.8 Q65.7 169.8 65.7 171.7 L65.7 176.6 Z\" fill=\"#141414\"/><rect x=\"65.7\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"73.8,126.4 73.8,151.2 73.2,171.0\" fill=\"none\" stroke=\"#D08D1D\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"73.8\" cy=\"126.4\" r=\"5.9\" fill=\"#D08D1D\"/><path d=\"M80.6 176.6 L97.4 176.6 Q101.7 176.6 100.5 173.5 Q98.0 170.4 88.7 169.8 L80.6 169.8 Q79.4 169.8 79.4 171.7 L79.4 176.6 Z\" fill=\"#141414\"/><rect x=\"79.4\" y=\"175.1\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"86.2,126.4 86.2,151.2 86.8,171.0\" fill=\"none\" stroke=\"#F5A623\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"86.2\" cy=\"126.4\" r=\"5.9\" fill=\"#F5A623\"/><g class=\"hp-upper\" style=\"transform-origin:80.0px 126.4px\"><polyline points=\"70.1,92.9 66.6,112.5 65.0,131.0\" fill=\"none\" stroke=\"#246F58\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"65.0\" cy=\"131.0\" r=\"4.7\" fill=\"#C98B6B\"/><rect x=\"77.52\" y=\"78.03999999999999\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#C98B6B\"/><path d=\"M63.879999999999995 132.6 L64.5 94.16 Q64.5 86.72 72.56 86.72 H87.44 Q95.5 86.72 95.5 94.16 L96.12 132.6 Z\" fill=\"#2E8B6E\"/><g class=\"hp-head\" style=\"transform-origin:80.0px 83.0px\"><circle cx=\"81.0664\" cy=\"72.584\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"84.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#C98B6B\"/><clipPath id=\"h709\"><ellipse cx=\"84.0424\" cy=\"74.4688\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h709)\" d=\"M72.1384 75.4608 Q81.0664 66.136 95.9464 70.0048 V58.2 H72.1384 Z\" fill=\"#141414\"/><circle cx=\"87.6\" cy=\"74.5\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:88.7px 92.9px\"><polyline points=\"88.7,92.9 107.3,86.1 123.4,76.8\" fill=\"none\" stroke=\"#297D63\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"123.4\" cy=\"76.8\" r=\"4.7\" fill=\"#C98B6B\"/></g></g></g></svg>"}, {"x": 1130, "lane": "sd", "year": "2022", "title": "학술지 Contexts", "desc": "시스테믹 디자인 학회가 이 분야의 첫 전문 학술지를 창간했습니다.", "src": "Wikipedia, Systemic Design Association", "link": null, "ill": "<svg viewBox=\"0 0 240 190\" aria-hidden=\"true\"><ellipse cx=\"120\" cy=\"178\" rx=\"112\" ry=\"9\" fill=\"#E6E1D3\"/><rect x=\"160\" y=\"114\" width=\"40\" height=\"62\" fill=\"#C3CC55\"/><rect x=\"166\" y=\"124\" width=\"28\" height=\"4\" fill=\"#fff\"/><rect x=\"204\" y=\"128\" width=\"20\" height=\"48\" fill=\"#F2B5C8\"/><g class=\"hp-fig \"><path d=\"M116.0 175.4 L132.7 175.4 Q137.0 175.4 135.8 172.3 Q133.3 169.2 124.0 168.6 L116.0 168.6 Q114.7 168.6 114.7 170.4 L114.7 175.4 Z\" fill=\"#141414\"/><rect x=\"114.7\" y=\"173.8\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"80.0,169.8 104.8,156.2 122.2,169.8\" fill=\"none\" stroke=\"#508EC6\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"80.0\" cy=\"169.8\" r=\"5.9\" fill=\"#508EC6\"/><path d=\"M123.4 175.4 L140.1 175.4 Q144.5 175.4 143.2 172.3 Q140.8 169.2 131.5 168.6 L123.4 168.6 Q122.2 168.6 122.2 170.4 L122.2 175.4 Z\" fill=\"#141414\"/><rect x=\"122.2\" y=\"173.8\" width=\"20.5\" height=\"1.9\" rx=\"0.9\" fill=\"#F3F1EB\" opacity=\".55\"/><polyline points=\"83.7,169.8 109.8,161.1 129.6,169.8\" fill=\"none\" stroke=\"#5FA8EA\" stroke-width=\"11.8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><circle cx=\"83.7\" cy=\"169.8\" r=\"5.9\" fill=\"#5FA8EA\"/><g class=\"hp-upper\" style=\"transform-origin:80.0px 169.8px\"><polyline points=\"70.1,136.3 66.6,155.9 65.0,174.4\" fill=\"none\" stroke=\"#C4841C\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"65.0\" cy=\"174.4\" r=\"4.7\" fill=\"#F2C1A8\"/><rect x=\"77.52\" y=\"121.44\" width=\"7.4399999999999995\" height=\"11.16\" fill=\"#F2C1A8\"/><path d=\"M63.879999999999995 176.0 L64.5 137.56 Q64.5 130.12 72.56 130.12 H87.44 Q95.5 130.12 95.5 137.56 L96.12 176.0 Z\" fill=\"#F5A623\"/><g class=\"hp-head\" style=\"transform-origin:80.0px 126.4px\"><path d=\"M82.356 110.528 L70.7496 114.49600000000001 L69.2616 137.312 Q76.55279999999999 140.784 81.86 136.32 Z\" fill=\"#141414\"/><circle cx=\"81.0664\" cy=\"115.98400000000001\" r=\"10.713600000000001\" fill=\"#141414\"/><ellipse cx=\"84.0424\" cy=\"117.86880000000001\" rx=\"8.332799999999999\" ry=\"8.7296\" fill=\"#F2C1A8\"/><clipPath id=\"h710\"><ellipse cx=\"84.0424\" cy=\"117.86880000000001\" rx=\"8.332799999999999\" ry=\"8.7296\"/></clipPath><path clip-path=\"url(#h710)\" d=\"M72.1384 118.86080000000001 Q81.0664 109.536 95.9464 113.40480000000001 V101.60000000000001 H72.1384 Z\" fill=\"#141414\"/><circle cx=\"87.6\" cy=\"117.9\" r=\"1.0\" fill=\"#141414\"/></g><g class=\"hp-arm\" style=\"transform-origin:88.7px 136.3px\"><polyline points=\"88.7,136.3 104.9,147.7 121.8,139.8\" fill=\"none\" stroke=\"#DC951F\" stroke-width=\"10.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(135.7893013975753 135.83905682882775) rotate(-15)\"><path d=\"M0 0 L26 -6 L26 26 L0 32 Z\" fill=\"#fff\"/><path d=\"M0 0 L-26 -6 L-26 26 L0 32 Z\" fill=\"#F4EEDC\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"3\" fill=\"#C3CC55\"/><rect x=\"4\" y=\"9\" width=\"16\" height=\"2.5\" fill=\"#141414\" opacity=\".4\"/><rect x=\"4\" y=\"15\" width=\"12\" height=\"2.5\" fill=\"#141414\" opacity=\".4\"/></g><circle cx=\"121.8\" cy=\"139.8\" r=\"4.7\" fill=\"#F2C1A8\"/></g></g></g></svg>"}];
 (function () {
   const sec = document.getElementById("history");
   if (!sec) return;
@@ -1253,14 +1763,17 @@ const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일�
     active = i;
     marks.forEach((m, k) => m.classList.toggle("is-active", k === i));
     const d = HISTORY[i];
-    panel.className = "history__panel history__panel--" + d.lane;
-    panel.innerHTML = `<p class="history__year">${d.year}</p><h3>${d.title}</h3><p class="history__desc">${d.desc}</p>` +
-      `<p class="history__src">출처: ${d.src}${d.link ? ` · <a href="${d.link[0]}">${d.link[1]}</a>` : ""}</p>`;
+    panel.classList.remove("is-in");
+    panel.className = "history__cap history__cap--" + d.lane + (d.lane === "sd" ? " is-after" : "");
+    panel.innerHTML = `<div class="history__ill">${d.ill}</div><div class="history__txt">` +
+      `<p class="history__cap-t"><b>${d.year}</b> ${d.title}</p><p class="history__cap-d">${d.desc}` +
+      `${d.link ? ` <a href="${d.link[0]}">${d.link[1]}</a>` : ""}</p></div>`;
+    requestAnimationFrame(() => panel.classList.add("is-in"));
   }
   function update() {
     const r = sec.getBoundingClientRect(), vh = innerHeight;
     let p = reduceMotion ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-    p = Math.min(1, p * 1.08);
+    p = Math.min(1, Math.max(0.08, p * 1.08));   // 섹션에 도착하면 첫 시점부터 보이게
     paths.sys.style.strokeDashoffset = paths.des.style.strokeDashoffset = 1 - Math.min(1, p / MERGE);
     paths.sd.style.strokeDashoffset = 1 - Math.max(0, (p - MERGE) / (1 - MERGE));
     svgH.classList.toggle("is-merged", p >= MERGE);
@@ -1276,6 +1789,324 @@ const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일�
   window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+
+/* ---------- road case: Katy Freeway (scroll-driven) ---------- */
+(function () {
+  const sec = document.getElementById("road");
+  if (!sec) return;
+  let svg = sec.querySelector(".road__svg");
+  const cap = sec.querySelector(".road__cap");
+  const capN = cap.querySelector(".road__num"), capT = cap.querySelector(".road__t"), capD = cap.querySelector(".road__d");
+  const meter = sec.querySelector(".road__meter");
+  const loopBox = sec.querySelector(".road__loop");
+  const panel = sec.querySelector(".road__panel");
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W = 900, H = 600, CY = 300, LANE = 13, MAXL = 13, S = 30, K = 31, TW = S * K;
+  const COLS = ["#FF6528", "#5FA8EA", "#C3CC55", "#F2B5C8", "#F5A623", "#2E8B6E", "#FFFFFF"];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+  const CAPS = [
+    ["미국 휴스턴에는 퇴근 시간마다 꽉 막히는 고속도로가 있었어요.", ""],
+    ["그래서 약 28억 달러를 들여<br>길을 최대 26차선으로 넓혔어요.", ""],
+    ["확장 공사 직후에는 정말 빨라졌어요.", ""],
+    ["그러자 더 먼 교외까지 집이 들어서고, 차가 다시 늘었어요.", ""],
+    ["2011년에서 2014년 사이,<br>도심에서 교외까지 가는 시간이 51% 늘었어요.", ""],
+    ["도로·집·사람들의 선택이 엮여 있어, 길만 넓히면 다시 막혀요.<br>연결 전체를 봐야 하는 이유예요.", ""]
+  ];
+
+  /* defs: car symbols */
+  const defs = el("defs", {}, svg);
+  COLS.forEach((c, i) => {
+    const sy = el("symbol", { id: "rdcar" + i, viewBox: "0 0 20 8", overflow: "visible" }, defs);
+    el("rect", { x: -10, y: -3.6, width: 20, height: 7.2, rx: 2.6, fill: c, stroke: c === "#FFFFFF" ? "#D9D4C6" : "none", "stroke-width": 1 }, sy);
+    el("rect", { x: 2.5, y: -2.6, width: 3.6, height: 5.2, rx: 1, fill: "#141414", "fill-opacity": .28 }, sy);
+  });
+
+  /* ground (everything clipped to it) */
+  const cp = el("clipPath", { id: "rdclip" }, defs);
+  el("rect", { x: 0, y: 0, width: W, height: H, rx: 28 }, cp);
+  const root = svg;
+  svg = el("g", { "clip-path": "url(#rdclip)" }, root);
+  el("rect", { x: 0, y: 0, width: W, height: H, rx: 28, fill: "#E9E5D9" }, svg);
+  // downtown blocks
+  const city = el("g", {}, svg);
+  [[24, 30, 34, 76], [64, 14, 30, 92], [100, 40, 40, 66], [146, 24, 26, 82], [30, 500, 40, 60], [78, 492, 30, 74], [116, 506, 44, 56]].forEach(([x, y, w, h], i) => {
+    el("rect", { x, y, width: w, height: h, rx: 4, fill: i % 2 ? "#D9D4C6" : "#CFC9B9" }, city);
+    for (let yy = y + 8; yy < y + h - 8; yy += 12) el("rect", { x: x + 6, y: yy, width: w - 12, height: 4, rx: 2, fill: "#F3F1EB", "fill-opacity": .7 }, city);
+  });
+
+  /* trees (always) + houses (appear) */
+  const trees = [], houses = [];
+  [[220, 62], [262, 104], [330, 72], [372, 112], [210, 548], [262, 586], [330, 530], [372, 572]].forEach(([x, y]) => {
+    const t = el("g", { class: "rd-tree" }, svg);
+    el("circle", { cx: x, cy: y - 10, r: 11, fill: "#C3CC55" }, t);
+    el("rect", { x: x - 1.5, y: y - 2, width: 3, height: 8, fill: "#6B3A2A" }, t);
+    trees.push(t);
+  });
+  const HP = [];
+  [66, 116, 530, 580].forEach((y, r) => { for (let i = 0; i < 7; i++) HP.push([432 + i * 66 + (r % 2) * 30, y]); });
+  HP.sort((a, b) => a[0] - b[0]);
+  HP.forEach(([x, y], i) => {
+    const g = el("g", { class: "rd-house is-off" }, svg);
+    const c = COLS[i % 6], w = 24, h = 18;
+    el("rect", { x: x - w / 2, y: y - h, width: w, height: h, rx: 2, fill: c === "#FFFFFF" ? "#F2B5C8" : c }, g);
+    el("path", { d: `M${x - w / 2 - 3} ${y - h + 1} L${x} ${y - h - 13} L${x + w / 2 + 3} ${y - h + 1} Z`, fill: "#4A4A47" }, g);
+    el("rect", { x: x - 3, y: y - 9, width: 6, height: 9, rx: 1, fill: "#141414", "fill-opacity": .25 }, g);
+    houses.push(g);
+  });
+
+  /* road */
+  const road = el("rect", { x: 0, y: CY - 44, width: W, height: 88, fill: "#FFFFFF" }, svg);
+  const marks = [];
+  for (let j = 1; j < MAXL; j++) for (const s of [-1, 1]) {
+    marks.push([j, el("line", { x1: 0, x2: W, y1: CY + s * j * LANE, y2: CY + s * j * LANE, stroke: "#D9D4C6", "stroke-width": 1, "stroke-dasharray": "10 10" }, svg)]);
+  }
+  el("line", { x1: 0, x2: W, y1: CY, y2: CY, stroke: "#F5A623", "stroke-width": 2 }, svg);
+
+  /* lanes with cars */
+  const lanes = [], cars = [];
+  for (const s of [-1, 1]) for (let j = 0; j < MAXL; j++) {
+    const g = el("g", { transform: `translate(0 ${CY + s * (j + .5) * LANE})` }, svg);
+    const tr = el("g", {}, g);
+    const thr = [], jit = [], col = [];
+    for (let k = 0; k < K; k++) { thr.push(rnd()); jit.push((rnd() - .5) * 6); col.push(Math.floor(rnd() * COLS.length)); }
+    for (let k = 0; k < 2 * K; k++) {
+      const kk = k % K, x = k * S + jit[kk];
+      const u = el("use", { href: "#rdcar" + col[kk], width: 20, height: 8, transform: `translate(${x} 0)${s < 0 ? " scale(-1 1)" : ""}` }, tr);
+      cars.push({ u, r: thr[kk], o: -1 });
+    }
+    lanes.push({ g, tr, s, j, f: .85 + rnd() * .3, off: rnd() * TW, op: -1 });
+  }
+  /* loop overlay */
+  loopBox.innerHTML = `<svg viewBox="0 0 560 320"><rect x="0" y="0" width="560" height="320" rx="24" fill="#fff"/>
+  <text x="280" y="166" text-anchor="middle" style="font-family:var(--font);font-size:20px;font-weight:600;fill:#141414">악순환</text>
+  <path class="rl-arrow" d="M330 62 C430 70 470 100 470 136" marker-end="url(#rla)"/>
+  <path class="rl-arrow" d="M470 190 C470 230 420 256 344 262" marker-end="url(#rla)"/>
+  <path class="rl-arrow" d="M214 262 C140 256 92 230 90 194" marker-end="url(#rla)"/>
+  <path class="rl-arrow" d="M90 128 C92 94 130 66 204 60" marker-end="url(#rla)"/>
+  <defs><marker id="rla" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#141414"/></marker></defs>
+  <g class="rl-node"><rect x="214" y="40" width="132" height="40" rx="20" fill="#FF6528"/><text x="280" y="66" text-anchor="middle">길이 막힌다</text></g>
+  <g class="rl-node"><rect x="404" y="144" width="132" height="40" rx="20" fill="#5FA8EA"/><text x="470" y="170" text-anchor="middle">길을 넓힌다</text></g>
+  <g class="rl-node"><rect x="200" y="242" width="160" height="40" rx="20" fill="#C3CC55"/><text x="280" y="268" text-anchor="middle">잠시 빨라진다</text></g>
+  <g class="rl-node"><rect x="12" y="132" width="156" height="58" rx="20" fill="#F2B5C8"/><text x="90" y="156" text-anchor="middle">더 멀리 살고</text><text x="90" y="176" text-anchor="middle">더 자주 운전한다</text></g></svg>`;
+
+  /* state */
+  const lerp = (a, b, t) => a + (b - a) * t, cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const cur = { lps: 4, dens: .92, spd: 14 }, tgt = { ...cur };
+  let step = -1, housesOn = -1;
+
+  function targets(p) {
+    const st = Math.min(5, Math.floor(p * 6)), t = cl(p * 6 - st);
+    tgt.lps = st === 0 ? 4 : st === 1 ? 4 + 9 * ease(cl(t * 1.4)) : 13;
+    tgt.dens = [.92, lerp(.92, .32, ease(t)), .3, lerp(.3, .8, t), lerp(.8, .95, t), .95][st];
+    tgt.spd = [14, lerp(14, 150, t), 170, lerp(170, 90, t), lerp(90, 14, ease(t)), 14][st];
+    const hn = st < 3 ? 0 : st === 3 ? Math.round(cl(t * 1.3) * houses.length) : houses.length;
+    if (hn !== housesOn) { houses.forEach((h, i) => h.classList.toggle("is-off", i >= hn)); housesOn = hn; }
+    meter.classList.toggle("is-on", st === 4);
+    meter.classList.toggle("is-a", st >= 4);
+    meter.classList.toggle("is-b", st >= 4);
+    loopBox.classList.toggle("is-on", st === 5);
+    root.style.opacity = st === 5 ? .35 : 1;
+    if (st !== step) {
+      const first = step < 0; step = st;
+      const put = () => { capN.textContent = (st + 1) + "/6"; capT.innerHTML = CAPS[st][0]; capD.innerHTML = CAPS[st][1]; cap.classList.remove("is-swap"); };
+      if (first) put(); else { cap.classList.add("is-swap"); setTimeout(put, 220); }
+    }
+  }
+  sec.querySelector(".road__svg").style.transition = "opacity .5s ease";
+
+  function render() {
+    road.setAttribute("y", CY - cur.lps * LANE); road.setAttribute("height", 2 * cur.lps * LANE);
+    marks.forEach(([j, m]) => m.setAttribute("opacity", cl(cur.lps - j)));
+    lanes.forEach(L => { const o = cl(cur.lps - L.j); if (Math.abs(o - L.op) > .01) { L.g.setAttribute("opacity", o); L.op = o; } });
+    cars.forEach(c => { const o = cl((cur.dens - c.r) * 8); if (Math.abs(o - c.o) > .02) { c.u.setAttribute("opacity", o); c.o = o; } });
+  }
+
+  let last = 0, running = false;
+  function frame(ts) {
+    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    let changed = false;
+    for (const k in cur) { const d = tgt[k] - cur[k]; if (Math.abs(d) > .001) { cur[k] += d * .12; changed = true; } }
+    if (changed) render();
+    const sp = reduce ? 0 : cur.spd;
+    lanes.forEach(L => {
+      if (L.op <= 0) return;
+      // inner lanes (closer to centre) slightly faster, jam adds stop-go wobble
+      const wob = cur.spd < 40 ? .6 + .4 * Math.sin(ts / 700 + L.j * 1.7) : 1;
+      L.off = (L.off + sp * L.f * wob * dt) % TW;
+      const x = L.s > 0 ? L.off - TW : -L.off;
+      L.tr.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    });
+    if (running) requestAnimationFrame(frame);
+  }
+  function onScroll() {
+    const r = sec.getBoundingClientRect();
+    const vis = r.bottom > 0 && r.top < innerHeight;
+    const p = cl(-r.top / Math.max(1, r.height - innerHeight));
+    targets(p);
+    // 패널: 스티키 구간에 들어오면 팝업, 이야기가 끝나면 사라짐
+    const popIn = r.top < innerHeight * 0.35;
+    panel.classList.toggle("is-pop", popIn && p < 0.97);
+    // 이야기가 끝나면 완전히 사라지지 않고 흐리게 남아 빈 공간이 느껴지지 않게
+    panel.classList.toggle("is-past", popIn && p >= 0.97);
+    if (vis && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+    if (!vis) running = false;
+  }
+  render(); onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+})();
+
+/* sticky stages: centre vertically below the fixed nav, without stretching to full height,
+   so the space before/after each sticky section stays the same as for normal sections */
+(function () {
+  const sticks = [...document.querySelectorAll(".road__stick, .history__stick")];
+  function place() {
+    const nav = document.querySelector(".hero__nav");
+    const minTop = (nav ? nav.offsetHeight : 40) + 24;
+    sticks.forEach(s => {
+      if (getComputedStyle(s).position !== "sticky") { s.style.top = ""; return; }
+      s.style.top = Math.max(minTop, (innerHeight - s.offsetHeight) / 2) + "px";
+    });
+  }
+  place();
+  addEventListener("resize", place);
+  addEventListener("load", place);
+})();
+
+/* ---------- lens (같은 문제, 다른 시야): reveal on scroll ---------- */
+(function () {
+  const wrap = document.querySelector(".lens2");
+  if (!wrap || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  wrap.querySelectorAll(".lens2__col").forEach((col, ci) => {
+    const base = ci * 0.15; // right column follows the left one a beat later
+    const set = (el, cls, d) => { el.classList.add(cls); el.style.transitionDelay = (base + d).toFixed(2) + "s"; };
+    col.querySelector(".lens2__label") && set(col.querySelector(".lens2__label"), "lv-x", 0);
+    col.querySelectorAll(".svc__board, .sys__boundary").forEach(e => { e.style.transitionDelay = (base + .1) + "s"; });
+    // lines draw in
+    col.querySelectorAll("svg line, svg path.sys__loop").forEach((e, i) => { e.setAttribute("pathLength", "1"); set(e, "lv-line", .45 + i * .03); });
+    // dots, nodes, chips pop
+    col.querySelectorAll(".svc__dots circle, .sys__node, .bp-chip").forEach((e, i) => set(e, "lv-pop", .5 + i * .06));
+    // remaining text fades
+    col.querySelectorAll("svg text").forEach((e, i) => { if (!e.closest(".sys__node")) set(e, "lv-fade", .4 + i * .02); });
+    const card = col.querySelector(".compare-card"); if (card) card.style.transitionDelay = (base + .9) + "s";
+  });
+  wrap.classList.add("lv-ready");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  wrap.querySelectorAll(".lens2__col").forEach(c => io.observe(c));
+})();
+
+/* ---------- lens: keep drawings off the background edges + fixed 14px labels ---------- */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const inner = (parent, cx, cy, k, keep) => {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "lv-inner");
+    g.setAttribute("transform", `translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`);
+    [...parent.children].filter(c => !keep(c)).forEach(c => g.appendChild(c));
+    parent.appendChild(g);
+    return g;
+  };
+  // left: service blueprint — shrink everything inside the board
+  const bp = document.querySelector("#lens .lens__svg--bp > g.svc");
+  if (bp) inner(bp, 460, 255, 0.9, c => c.matches(".svc__board, .svc__label"));
+  // right: systemic map — shrink the network inside the boundary ellipse
+  const svg2 = document.getElementById("lensSvg2");
+  const sys = svg2 && svg2.querySelector(":scope > g.sys");
+  if (sys) {
+    const loopLab = sys.querySelector(".sys__loop-label");
+    if (loopLab) { loopLab.setAttribute("x", 700); loopLab.setAttribute("y", 44); loopLab.setAttribute("text-anchor", "middle"); }
+    const g = inner(sys, 450, 250, 0.86, c => c.matches(".sys__boundary, .sys__boundary-label"));
+    const svcJ = svg2.querySelector(":scope > g.svc"); if (svcJ) g.appendChild(svcJ);
+    const bl = sys.querySelector(".sys__boundary-label"); if (bl) bl.setAttribute("y", 34);
+    // 노드 이름을 연결선이 없는 바깥쪽으로 옮겨, 글자가 선·아이콘과 겹치지 않게
+    const LAB = {
+      "정책·제도": [134, 126, "end"], "다른 기관": [368, 64, "start"], "재원": [552, 64, "end"],
+      "기술·데이터": [772, 131, "start"], "가족·이웃": [134, 351, "end"], "지역사회": [492, 404, "start"],
+      "문화·규범": [762, 351, "start"]
+    };
+    g.querySelectorAll(".sys__node text").forEach(t => {
+      const v = LAB[t.textContent.trim()]; if (!v) return;
+      t.setAttribute("x", v[0]); t.setAttribute("y", v[1]); t.style.setProperty("text-anchor", v[2], "important");
+    });
+    // 가운데 '한 사용자의 서비스 여정' 글자를 가로지르던 두 선은 글자 위에서 멈춤
+    g.querySelectorAll(".sys__links line").forEach(l => {
+      const x1 = +l.getAttribute("x1"), y1 = +l.getAttribute("y1"), x2 = +l.getAttribute("x2"), y2 = +l.getAttribute("y2");
+      if (y1 === 70 && y2 === 215 && (x1 === 330 || x1 === 590)) {
+        const k = (148 - y1) / (y2 - y1);
+        l.setAttribute("x2", (x1 + (x2 - x1) * k).toFixed(1)); l.setAttribute("y2", 148);
+      }
+    });
+    if (loopLab) { loopLab.setAttribute("x", 690); loopLab.setAttribute("y", 22); }
+  }
+  // labels: 14px on screen whatever the svg scale
+  const labels = [...document.querySelectorAll("#lens .svc__label, #lens .sys__boundary-label, #lens .sys__loop-label")];
+  function size() {
+    labels.forEach(t => {
+      const m = t.getScreenCTM(); if (!m) return;
+      const k = Math.hypot(m.a, m.b) || 1;
+      t.style.setProperty("font-size", (14 / k).toFixed(2) + "px", "important");
+    });
+  }
+  size();
+  addEventListener("resize", size);
+  addEventListener("load", size);
+})();
+
+
+/* ---------- journey intro: the Katy Freeway jam (step 5 of the road case), simplified ---------- */
+(function () {
+  const box = document.getElementById("jvHero"); if (!box) return;
+  const NS = "http://www.w3.org/2000/svg", W = 600, H = 300, CY = 150, LANE = 12, LPS = 6;
+  const COLS = ["#FF6528", "#5FA8EA", "#C3CC55", "#F2B5C8", "#F5A623", "#2E8B6E", "#FFFFFF"];
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "넓힌 고속도로가 다시 꽉 막힌 모습" }, box);
+  const cp = el("clipPath", { id: "jvhClip" }, el("defs", {}, svg)); el("rect", { width: W, height: H, rx: 24 }, cp);
+  const g = el("g", { "clip-path": "url(#jvhClip)" }, svg);
+  el("rect", { width: W, height: H, fill: "#E9E5D9" }, g);
+  // houses spread out to the suburbs (right side)
+  for (let i = 0; i < 9; i++) for (const top of [true, false]) {
+    const x = 250 + i * 40 + (i % 2) * 8, y = top ? 54 - (i % 3) * 8 : 262 + (i % 3) * 6, c = COLS[(i + (top ? 0 : 3)) % 6];
+    el("rect", { x: x - 10, y: y - 14, width: 20, height: 14, rx: 2, fill: c }, g);
+    el("path", { d: `M${x - 13} ${y - 13} L${x} ${y - 24} L${x + 13} ${y - 13}Z`, fill: "#4A4A47" }, g);
+  }
+  // downtown blocks (left)
+  [[20, 20, 26, 62], [52, 8, 22, 74], [24, 228, 30, 56], [60, 236, 22, 48]].forEach(([x, y, w, h]) => el("rect", { x, y, width: w, height: h, rx: 3, fill: "#CFC9B9" }, g));
+  el("rect", { x: 0, y: CY - LPS * LANE, width: W, height: 2 * LPS * LANE, fill: "#fff" }, g);
+  for (let j = 1; j < LPS; j++) for (const s of [-1, 1]) el("line", { x1: 0, x2: W, y1: CY + s * j * LANE, y2: CY + s * j * LANE, stroke: "#D9D4C6", "stroke-dasharray": "8 8" }, g);
+  el("line", { x1: 0, x2: W, y1: CY, y2: CY, stroke: "#F5A623", "stroke-width": 2 }, g);
+  const S = 26, K = 25, TW = S * K, lanes = [];
+  for (const s of [-1, 1]) for (let j = 0; j < LPS; j++) {
+    const lg = el("g", { transform: `translate(0 ${CY + s * (j + .5) * LANE})` }, g), tr = el("g", {}, lg);
+    const pat = []; for (let k = 0; k < K; k++) pat.push([rnd() < .9, COLS[Math.floor(rnd() * COLS.length)], (rnd() - .5) * 4]);
+    for (let k = 0; k < 2 * K; k++) { const [on, c, jx] = pat[k % K]; if (!on) continue;
+      el("rect", { x: k * S + jx - 9, y: -3.4, width: 18, height: 6.8, rx: 2.4, fill: c, stroke: c === "#FFFFFF" ? "#D9D4C6" : "none" }, tr); }
+    lanes.push({ tr, s, f: .7 + rnd() * .6, off: rnd() * TW, ph: rnd() * 6 });
+  }
+  const pill = (x, t, end) => { const w = 70, x0 = end ? x - w : x; el("rect", { x: x0, y: CY - 13, width: w, height: 26, rx: 13, fill: "#C3CC55" }, g);
+    const e = el("text", { x: x0 + w / 2, y: CY + 5, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "#141414", "font-family": "Pretendard, sans-serif" }, g); e.textContent = t; };
+  pill(10, "← 도심"); pill(W - 10, "교외 →", true);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last = 0, on = false;
+  function frame(ts) {
+    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    lanes.forEach(L => { // 거의 멈춰 선 정체: 아주 느리게, 멈췄다 섰다
+      const v = 10 * L.f * (.35 + .65 * Math.max(0, Math.sin(ts / 900 + L.ph)));
+      L.off = (L.off + v * dt) % TW;
+      L.tr.setAttribute("transform", `translate(${(L.s > 0 ? L.off - TW : -L.off).toFixed(1)} 0)`);
+    });
+    if (on) requestAnimationFrame(frame);
+  }
+  if (reduce) { frame(0); return; }
+  new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (on) { last = 0; requestAnimationFrame(frame); } })).observe(box);
 })();
 
 </script>
