@@ -1035,6 +1035,21 @@ body.road-green #road .road__panel .road__d b, body.road-green #road .road__pane
 .jv__heads + .jv__line + .jv__group--a, .jv__group--a { margin-top: 44px; }
 .jv__group--a, .jv__group--b { margin-bottom: -6px; }
 
+/* journey: no "STEP n", more air between English name, title, body and tool */
+.jv__step .jv__en em { margin-left: 0; font-size: 13px; letter-spacing: .06em; }
+.jv__step .jv__en { margin-bottom: 14px; }
+.jv__step h3 { margin-bottom: 16px; }
+.jv__q { margin-bottom: 12px; }
+.jv__desc { margin-bottom: 22px; }
+
+/* nav: highlight the section in view (sky blue) */
+.hero__nav a.is-active { background: #A6D4F7; color: var(--ink); }
+.hero__nav a.is-active:hover { background: #4A4A47; color: #fff; }
+
+/* toolkit section: olive appears on entry (body background), not a solid block */
+#canvas.section--olive { background: transparent; }
+.jv__step .jv__en { margin-bottom: 6px; }
+
 </style>
 </head>
 <body>
@@ -1561,7 +1576,7 @@ STEPS.forEach((s, i) => {
   row.innerHTML = `
     <div class="jv__step">
       <div class="jv__head"><span class="jv__badge">${s.n}</span><i class="jv__dash"></i></div>
-      <p class="jv__en">STEP ${s.n}<em>${s.en}</em></p>
+      <p class="jv__en"><em>${s.en}</em></p>
       <h3>${s.name}</h3>
       <p class="jv__q">“${s.question}”</p>
       <p class="jv__desc">${s.desc}</p>
@@ -1635,6 +1650,12 @@ if ("IntersectionObserver" in window) {
 const scopeDiagram = document.querySelector(".scope__diagram");
 const watcher = document.querySelector(".scope__watcher");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 네비게이션 버튼 ↔ 섹션 (하위 파트는 위 섹션에 포함: 역사→본질, 더 큰 차원→다른 시야)
+const NAV_SECS = [...document.querySelectorAll(".hero__nav a[href^='#']")].map(a => {
+  const id = a.getAttribute("href").slice(1), sec = document.getElementById(id);
+  const next = { history: "scope", scope: "journey" }[id];
+  return [a, next ? { getBoundingClientRect() { const t = sec.getBoundingClientRect(), n = document.getElementById(next).getBoundingClientRect(); return { top: t.top, bottom: n.top }; } } : sec];
+}).filter(([, s]) => s);
 let ticking = false;
 function onScroll() {
   ticking = false;
@@ -1646,7 +1667,16 @@ function onScroll() {
   // 케이티 고속도로 사례: 섹션이 화면 대부분을 차지하는 동안 어둡게
   const roadDark = rr.top < vh * 0.25 && rr.bottom > vh * 0.6;
   const dark = r.top < vh * 0.9 && jr.top > vh * 0.5;
-  document.body.classList.toggle("road-green", roadDark && !dark);
+  const cr = document.getElementById("canvas").getBoundingClientRect();
+  // 툴키트(그래서, 디자이너는 무엇을 그리는가): 들어오면 연두 배경
+  const canvasGreen = cr.top < vh * 0.5 && cr.bottom > vh * 0.35;
+  document.body.classList.toggle("road-green", (roadDark || canvasGreen) && !dark);
+  // 네비게이션: 지금 보고 있는 섹션 버튼 강조
+  const probe = vh * 0.4;
+  let cur = null;
+  NAV_SECS.forEach(([a, sec]) => { const b = sec.getBoundingClientRect(); if (b.top <= probe && b.bottom > probe) cur = a; });
+  if (!cur) { const last = NAV_SECS.filter(([, sec]) => sec.getBoundingClientRect().top <= probe).pop(); if (last && document.getElementById("canvas").getBoundingClientRect().bottom > 0) cur = last[0]; }
+  NAV_SECS.forEach(([a]) => a.classList.toggle("is-active", a === cur));
   document.body.classList.toggle("scope-dark", dark);
   if (!reduceMotion) {
     // 상자 윗변이 화면 아래에 있을 때 1.7배 → 상자 전체가 화면에 들어오면 1배
