@@ -2400,9 +2400,9 @@ const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일�
       `<path d="M80 30 c-3 -5 -11 -3 -8 3 l8 7 l8 -7 c3 -6 -5 -8 -8 -3z" fill="${O}"/>`,
     // 바람 · 해 · 집 — 에너지 전환
     climate: `<circle cx="130" cy="24" r="12" fill="${M}"/>` +
-      `<rect x="42" y="38" width="3" height="56" rx="1.5" fill="${W}"/><g transform="translate(43.5 38)"><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}"/><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}" transform="rotate(120)"/><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}" transform="rotate(240)"/><circle r="3" fill="${K}"/></g>` +
+      `<rect x="42" y="38" width="3" height="58" rx="1.5" fill="${W}"/><g transform="translate(43.5 38)"><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}"/><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}" transform="rotate(120)"/><path d="M0 0 L-3 -24 L3 -24Z" fill="${W}" transform="rotate(240)"/><circle r="3" fill="${K}"/></g>` +
       `<g transform="translate(78 70) skewX(-18)"><rect width="34" height="18" rx="1.5" fill="${B}"/><path d="M11 0 V18 M23 0 V18 M0 9 H34" stroke="${W}" stroke-width="1"/></g><rect x="88" y="88" width="3" height="8" fill="${D}"/>` +
-      house(122, 80, G) + `<rect x="0" y="96" width="160" height="14" fill="${G}" opacity=".35"/>`,
+      `<g transform="translate(118 79.5) scale(1.5)">` + house(0, 0, G) + `</g>` + `<rect x="0" y="96" width="160" height="14" fill="${G}" opacity=".35"/>`,
     // 밭 → 트럭 → 가게 → 식탁, 남은 음식은 다시 밭으로
     food: // 밭 · 트럭 · 가게: 모두 폭 34, 높이 약 28로 맞춤 (y 14–42)
       [0, 1, 2].map(r => `<rect x="8" y="${24 + r * 9}" width="34" height="3" rx="1.5" fill="#B9A98A"/>` + [0, 1, 2].map(k => { const cx = 14 + k * 10 + (r % 2) * 3, cy = 23 + r * 9; return `<path d="M${cx} ${cy} q-4 -5 -6 -3 q2 4 6 3z M${cx} ${cy} q4 -6 6 -4 q-2 4 -6 4z" fill="${G}"/>`; }).join("")).join("") +
@@ -2428,12 +2428,12 @@ const HISTORY = [{"x": 220, "lane": "sys", "year": "1930년대", "title": "일�
       person(76, 30, P) + `<circle cx="136" cy="42" r="4" fill="none" stroke="${K}" stroke-width="1"/><circle cx="148" cy="42" r="4" fill="none" stroke="${K}" stroke-width="1"/><path d="M136 42 L141 36 L148 42 M141 36 h5" fill="none" stroke="${K}" stroke-width="1"/>` +
       house(10, 30, P) + house(28, 32, M),
     // 만들고 · 쓰고 · 되돌리는 순환
-    circular: dash("M80 18 a36 36 0 1 1 -0.1 0") +
+    circular: `<g transform="translate(2.5 6)">` + dash("M80 18 a36 36 0 1 1 -0.1 0") +
       `<path d="M112 42 l4 5 3 -6 M48 72 l-4 -5 -3 6 M86 14 l-5 4 6 3" fill="none" stroke="${K}" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<rect x="70" y="8" width="20" height="18" rx="2" fill="${M}"/><path d="M70 14 h20" stroke="${D}" stroke-width="1"/>` +
       `<rect x="108" y="58" width="10" height="22" rx="3" fill="${B}"/><rect x="111" y="54" width="4" height="5" rx="1" fill="${B}"/>` +
       `<rect x="36" y="58" width="18" height="4" rx="1" fill="${O}"/><rect x="38" y="62" width="2" height="12" fill="${O}"/><rect x="50" y="62" width="2" height="12" fill="${O}"/><rect x="36" y="46" width="3" height="14" rx="1" fill="${O}"/>` +
-      `<circle cx="80" cy="54" r="10" fill="${G}"/><path d="M75 54 l4 4 7 -8" fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<circle cx="80" cy="54" r="10" fill="${G}"/><path d="M75 54 l4 4 7 -8" fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` + `</g>`,
     // 정부 · 부처 칸막이를 넘어 시민과 함께
     policy: `<path d="M20 30 L52 16 L84 30Z" fill="${D}"/><rect x="22" y="30" width="60" height="4" fill="${W}"/>` +
       `<g fill="${W}"><rect x="27" y="36" width="6" height="26"/><rect x="41" y="36" width="6" height="26"/><rect x="55" y="36" width="6" height="26"/><rect x="69" y="36" width="6" height="26"/></g><rect x="20" y="62" width="64" height="5" fill="${W}"/>` +
