@@ -8,10 +8,12 @@
   <meta name="author" content="Dabin Han 한다빈">
   <meta name="keywords" content="시스테믹 디자인, systemic design, 시스템 사고, 서비스 디자인, Systemic Design Toolkit, 디자인 방법론">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dabinciii.github.io/systemicdesign/">
+  <link rel="canonical" href="https://dabinciii.github.io/systemicdesign/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="시스테믹 디자인 쉽게 알아보기">
   <meta property="og:description" content="휴스턴 고속도로 사례로 시작해 역사, 더 큰 차원의 디자인과 변화를 만드는 분야, 7단계와 툴키트까지. 다이어그램과 일러스트로 쉽게 알아보는 시스테믹 디자인.">
-  <meta property="og:image" content="thumbnail-graphic.jpg">
+  <meta property="og:image" content="https://dabinciii.github.io/systemicdesign/thumbnail-graphic.jpg">
   <meta property="og:image:width" content="720">
   <meta property="og:image:height" content="405">
   <meta property="og:image:alt" content="여러 사람이 바닥에 펼친 큰 시스템 지도를 함께 그리고 고치는 일러스트">
@@ -19,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="시스테믹 디자인 쉽게 알아보기">
   <meta name="twitter:description" content="휴스턴 고속도로 사례로 시작해 역사, 더 큰 차원의 디자인과 변화를 만드는 분야, 7단계와 툴키트까지. 다이어그램과 일러스트로 쉽게 알아보는 시스테믹 디자인.">
-  <meta name="twitter:image" content="thumbnail-graphic.jpg">
+  <meta name="twitter:image" content="https://dabinciii.github.io/systemicdesign/thumbnail-graphic.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M14%2016%20L48%2011%20L51%2047%20L16%2052%20Z%20M14%2016%20L51%2047%22%20fill%3D%22none%22%20stroke%3D%22%238A8882%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2216%22%20r%3D%2210%22%20fill%3D%22%23FF6528%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2211%22%20r%3D%229%22%20fill%3D%22%235FA8EA%22/%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2247%22%20r%3D%2210%22%20fill%3D%22%23C3CC55%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2252%22%20r%3D%229%22%20fill%3D%22%23F5A623%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
@@ -1442,11 +1444,11 @@ body.scope-dark #fields .section__desc, body.scope-dark #fields .fd__more { colo
   <!-- FIELDS -->
   <section class="section" id="fields">
     <div class="section__head">
-      <h2>시스테믹 디자인은 어디에서 변화를 만들까?</h2>
+      <h2>시스테믹 디자인은 어떤 분야에서 변화를 만들고 있을까?</h2>
       <p class="section__desc">시스테믹 디자인은 한 사람의 경험을 넘어, 사회를 움직이는 큰 시스템을 바꾸는 데 쓰입니다.<br>카드에 마우스를 올리면 실제로 이 방식을 쓴 사례를 볼 수 있습니다.</p>
     </div>
     <div class="fd" id="fd"></div>
-    <p class="fd__more">이 밖에도 다양한 분야에서 시스템 변화를 만들고 있습니다.</p>
+    <p class="fd__more">이 밖에도 다양한 분야에서 시스템 변화가 이루어지고 있습니다.</p>
   </section>
 
   <!-- 03 JOURNEY -->
@@ -1880,7 +1882,9 @@ function onScroll() {
   const rr = document.getElementById("road").getBoundingClientRect();
   // 케이티 고속도로 사례: 섹션이 화면 대부분을 차지하는 동안 어둡게
   const roadDark = rr.top < vh * 0.25 && rr.bottom > vh * 0.6;
-  const dark = r.top < vh * 0.9 && jr.top > vh * 0.5;
+  // '시스테믹 디자인의 7단계' 제목이 화면 아래에서 보이기 시작하면 바로 밝게
+  const jh = document.querySelector("#journey h2");
+  const dark = r.top < vh * 0.9 && (jh ? jh.getBoundingClientRect().top : jr.top) > vh;
   const cr = document.getElementById("canvas").getBoundingClientRect();
   // 툴키트(그래서, 디자이너는 무엇을 그리는가): 들어오면 연두 배경
   const canvasGreen = cr.top < vh * 0.5 && cr.bottom > vh * 0.35;
